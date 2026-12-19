@@ -1,450 +1,795 @@
-<title>باقتك — شحن، خط، أو جوال في ثواني</title>
-<meta name="description" content="مقترح مشروع باقتك: متجر سعودي لبطاقات الشحن والألعاب والشرائح والـ eSIM والجوالات، مع محرك تسليم أكواد فوري ومقارنة منصات سلة وزد وشوبيفاي." />
+<title>باقتك — مقترح المتجر الكامل</title>
+<meta name="description" content="مقترح باقتك: متجر سعودي لبطاقات الشحن والألعاب والشرائح والـ eSIM والجوالات. خريطة الموقع وتصميم كل الشاشات، ومقارنة كل الأدوات، والتكلفة، وكل ما يلزم لربط الدفع والشحن والنطاق." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
 <style>
-html{background:#0B0E14!important;scroll-behavior:smooth}
-.bq{
-  --bg:#0B0E14;--s1:#121722;--s2:#1A2130;--line:#283044;--ink:#EEF1F7;--soft:#AEB6C8;--faint:#7D879C;
-  --hot:#FF5A36;--hotink:#1A0700;--sky:#19C3E6;--ok:#4ADE80;--warn:#FFB224;--bad:#FF6257;
-  background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.8;
-  overflow-x:hidden;-webkit-font-smoothing:antialiased;direction:rtl
-}
+html{background:#fff!important;color-scheme:light;scroll-behavior:smooth;scroll-padding-top:64px}
+.bq{--ink:#12151F;--soft:#545B6E;--faint:#8A90A0;--line:#E6E8EE;--zone:#F5F6F9;--hot:#FF5A36;--hot2:#E8431F;--hotz:#FFF1EC;--ok:#12A150;--okz:#E8F7EE;--warn:#C27C00;--warnz:#FFF6E0;--bad:#D93B3B;--sky:#0E8FB0;
+  background:#fff;color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;font-size:17px;line-height:1.75;direction:rtl;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .bq *{box-sizing:border-box;min-width:0}
-.bq h1,.bq h2,.bq h3,.bq p,.bq ul,.bq ol{margin:0;padding:0}
+.bq h1,.bq h2,.bq h3,.bq h4,.bq p,.bq ul,.bq ol,.bq figure{margin:0;padding:0}
 .bq ul,.bq ol{list-style:none}
 .bq a{color:inherit}
+.bq img{max-width:100%}
 .bq .n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.bq .wrap{max-width:1120px;margin-inline:auto;padding-inline:20px}
-.bq section{padding-block:clamp(56px,9vw,104px);border-top:1px solid rgba(255,255,255,.06);position:relative}
-.bq .eyebrow{font-size:13px;font-weight:600;color:var(--hot);margin-bottom:12px}
-.bq h1,.bq h2{font-family:'Alexandria',sans-serif}
-.bq h2{font-weight:800;font-size:clamp(26px,4.2vw,42px);line-height:1.35;text-wrap:balance}
-.bq h3{font-weight:600;font-size:18px;line-height:1.5}
-.bq .lead{color:var(--soft);font-size:clamp(17px,1.9vw,20px);max-width:64ch;margin-top:14px}
-.bq .note{font-size:14px;color:var(--faint);margin-top:16px;max-width:76ch}
-.bq .card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:20px}
+.bq .wrap{max-width:1240px;margin-inline:auto;padding-inline:max(20px,4vw)}
+.bq section{padding-block:clamp(56px,8vw,104px)}
+.bq h1,.bq h2,.bq h3{font-family:'Alexandria',sans-serif}
+.bq h2{font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.25;text-wrap:balance;max-width:24ch}
+.bq h3{font-weight:700;font-size:19px;line-height:1.45}
+.bq .kick{font-weight:600;font-size:15px;color:var(--hot2);margin-bottom:10px}
+.bq .lead{color:var(--soft);font-size:clamp(17px,1.7vw,19px);max-width:68ch;margin-top:14px}
+.bq .note{font-size:14px;color:var(--faint);margin-top:16px;max-width:80ch}
+.bq .grid{display:grid;gap:16px;margin-top:32px}
+.bq .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.bq .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.bq .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.bq .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
 .bq .card p{color:var(--soft);font-size:15.5px;margin-top:6px}
-.bq .grid{display:grid;gap:14px;margin-top:32px}
-.bq .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.bq .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.bq .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
-.bq .pill{display:inline-flex;align-items:center;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600;background:var(--s2);color:var(--soft)}
-.bq .pill.h{background:var(--hot);color:var(--hotink)}
-.bq .pill.s{background:rgba(25,195,230,.16);color:var(--sky)}
-.bq .pill.w{background:rgba(255,178,36,.16);color:var(--warn)}
-.bq .pill.g{background:rgba(74,222,128,.16);color:var(--ok)}
-.bq .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600}
-.bq .btn.p{background:var(--hot);color:#fff}
-.bq .btn.q{background:var(--s2);color:var(--ink);border:1px solid var(--line)}
-.bq button:focus-visible,.bq a:focus-visible,.bq input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.bq .zone{background:var(--zone)}
+.bq .deep{background:var(--ink);color:#fff}
+.bq .deep .lead,.bq .deep .note{color:#B9BFCD}
+.bq .deep .card{background:#1B1F2C;border-color:#2B3142}
+.bq .deep .card p{color:#B9BFCD}
+.bq .tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600;background:var(--zone);color:var(--soft);white-space:nowrap}
+.bq .tag.h{background:var(--hot);color:#fff}.bq .tag.g{background:var(--okz);color:var(--ok)}.bq .tag.w{background:var(--warnz);color:var(--warn)}
+.bq .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600}
+.bq .btn.w{background:#fff;color:var(--ink)}.bq .btn.o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.bq button:focus-visible,.bq a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.bq .lg{display:inline-block;vertical-align:middle;object-fit:contain;width:auto}
+.bq .wm{display:inline-flex;align-items:center;justify-content:center;height:var(--h);padding:0 .55em;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:700 calc(var(--h)*.46)/1 'IBM Plex Sans Arabic',sans-serif;white-space:nowrap;vertical-align:middle}
+.bq .logos{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:14px}
 
-/* nav */
-.bq .nav{position:sticky;top:0;z-index:20;background:rgba(11,14,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bq .nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
-.bq .nav a{flex:none;font-size:14px;color:var(--soft);text-decoration:none;padding:6px 12px;border-radius:999px}
-.bq .nav a:hover{background:var(--s2);color:var(--ink)}
+/* top nav */
+.bq .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bq .top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.bq .mark{display:flex;align-items:center;gap:10px;font:800 22px 'Alexandria';flex:none;text-decoration:none}
+.bq .mk{width:36px;height:36px;border-radius:11px;background:var(--hot);display:grid;place-items:center;flex:none}
+.bq .top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.bq .top nav a{flex:none;font-size:14.5px;color:var(--soft);text-decoration:none;padding:6px 11px;border-radius:999px}
+.bq .top nav a:hover{background:var(--zone);color:var(--ink)}
 
 /* hero */
-.bq .hero{border-top:0;padding-top:clamp(36px,6vw,72px);overflow:hidden}
-.bq .hero::before{content:"";position:absolute;inset-inline:-20%;top:-280px;height:560px;background:radial-gradient(closest-side,rgba(255,90,54,.22),transparent);pointer-events:none}
-.bq .brand{display:flex;align-items:center;gap:12px;font-family:'Alexandria',sans-serif;font-weight:800;font-size:28px;margin-bottom:clamp(28px,5vw,56px);position:relative}
-.bq .logo{width:46px;height:46px;border-radius:14px;background:var(--hot);display:grid;place-items:center}
-.bq .heroG{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center;position:relative}
-@media(max-width:880px){.bq .heroG{grid-template-columns:1fr}}
-.bq h1{font-weight:800;font-size:clamp(36px,6.6vw,74px);line-height:1.2;text-wrap:balance}
-.bq h1 em{font-style:normal;color:var(--hot)}
-.bq .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.bq .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:44px}
-.bq .fact{border-inline-start:2px solid var(--hot);padding-inline-start:14px}
-.bq .fact b{display:block;font-size:28px;font-weight:700;line-height:1.25;font-family:'Alexandria',sans-serif}
-.bq .fact span{color:var(--soft);font-size:14.5px}
+.bq .hero{background:var(--hot);color:#fff;padding-block:clamp(40px,6vw,80px) 0;overflow:hidden}
+.bq .hero h1{font-weight:800;font-size:clamp(38px,6.4vw,76px);line-height:1.12;max-width:15ch;text-wrap:balance}
+.bq .hero .lead{color:#FFE6DE;max-width:56ch}
+.bq .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.bq .heroG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:end}
+@media(max-width:960px){.bq .heroG{grid-template-columns:1fr}}
+.bq .heroPh{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin-bottom:-90px}
+.bq .heroPh .ph{zoom:.66}
+@media(max-width:1440px){.bq .heroPh .ph:nth-child(3){display:none}.bq .heroPh .ph{zoom:.74}}
+@media(max-width:960px){.bq .heroPh .ph{zoom:.82}}
+.bq :where(svg[aria-hidden="true"]:not([width])){width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bq .heroPh .ph:nth-child(2){transform:translateY(-40px)}
+@media(max-width:640px){.bq .heroPh .ph:not(:nth-child(2)){display:none}.bq .heroPh .ph:nth-child(2){transform:none}}
+.bq .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:40px;padding-bottom:clamp(40px,6vw,80px)}
+.bq .facts div{border-inline-start:2px solid rgba(255,255,255,.6);padding-inline-start:14px}
+.bq .facts b{display:block;font:800 30px/1.2 'Alexandria'}
+.bq .facts span{color:#FFE6DE;font-size:14.5px}
+.bq .afterHero{padding-top:130px}
 
-/* phone demo */
-.bq .phone{width:min(360px,100%);margin-inline:auto;background:#05070B;border-radius:40px;padding:12px;box-shadow:0 0 0 2px #2A3247,0 30px 80px rgba(0,0,0,.55)}
-.bq .scr{background:#F6F7FB;color:#0E1220;border-radius:30px;padding:18px 16px 20px;min-height:560px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.6}
-.bq .scr .top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-family:'Alexandria',sans-serif}
-.bq .scr .top i{font-style:normal;font-size:12px;font-weight:500;color:#5B6478;font-family:'IBM Plex Sans Arabic'}
-.bq .scr label{font-size:13px;color:#5B6478}
-.bq .scr input{width:100%;font:600 20px 'IBM Plex Sans Arabic',sans-serif;padding:12px 14px;border-radius:14px;border:2px solid #DCE0EA;background:#fff;color:#0E1220;direction:ltr;text-align:center;letter-spacing:1px}
-.bq .op{display:flex;align-items:center;gap:8px;min-height:28px;font-size:14px;color:#3A4258}
-.bq .op b{display:inline-grid;place-items:center;min-width:56px;height:26px;padding:0 8px;border-radius:8px;color:#fff;font-size:12.5px}
-.bq .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.bq .chips button{min-height:58px;border-radius:12px;border:2px solid #DCE0EA;background:#fff;color:#0E1220;font:inherit;cursor:pointer;line-height:1.3}
-.bq .chips button b{display:block;font-size:17px}
-.bq .chips button small{font-size:11.5px;color:#5B6478}
-.bq .chips button[aria-pressed=true]{border-color:var(--hot);background:#FFF1EC}
-.bq .pay{min-height:52px;border-radius:14px;border:0;background:#0E1220;color:#fff;font:700 16px 'IBM Plex Sans Arabic';cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.bq .pay[disabled]{opacity:.45;cursor:not-allowed}
-.bq .steps{display:grid;gap:6px;font-size:14px}
-.bq .steps div{display:flex;gap:8px;align-items:center;color:#9AA2B4}
-.bq .steps div::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #C9CFDC;flex:none}
-.bq .steps div.on{color:#0E1220}.bq .steps div.on::before{background:#16A34A;border-color:#16A34A}
-.bq .code{border:2px dashed #16A34A;background:#ECFDF3;border-radius:14px;padding:12px;text-align:center}
-.bq .code b{display:block;direction:ltr;font:700 21px ui-monospace,Menlo,monospace;letter-spacing:2px;color:#0E1220}
-.bq .code small{color:#166534;font-size:12.5px}
-.bq .demoNote{font-size:12.5px;color:var(--faint);text-align:center;margin-top:10px}
-
-/* tables */
-.bq .tbl{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:18px}
-.bq table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
-.bq th,.bq td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
-.bq th{background:var(--s2);font-weight:600;color:var(--ink);font-size:14px}
-.bq td:first-child{color:var(--ink);font-weight:500}
-.bq td{color:var(--soft)}
-.bq tr:last-child td{border-bottom:0}
-.bq .y{color:var(--ok);font-weight:700}.bq .m{color:var(--warn);font-weight:700}.bq .x{color:var(--bad);font-weight:700}
-.bq tr.us td{background:rgba(255,90,54,.07)}
+/* decision cards */
+.bq .dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:30px}
+.bq .dec .card{border-top:4px solid var(--hot)}
+.bq .dec b{font:800 15px 'Alexandria';color:var(--hot2)}
 
 /* lines */
-.bq .line{border-top:4px solid var(--c,var(--hot))}
-.bq .line h3{font-family:'Alexandria',sans-serif;font-size:20px;margin-top:6px}
-.bq .line ul{margin-top:10px;display:grid;gap:4px;font-size:15px;color:var(--soft)}
-.bq .line ul li::before{content:"• ";color:var(--c,var(--hot))}
+.bq .line{display:flex;flex-direction:column;gap:10px}
+.bq .line .logos{gap:10px 14px}
 
-/* flow */
-.bq .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:32px;counter-reset:f}
-.bq .flow div{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative;counter-increment:f}
-.bq .flow div::before{content:counter(f);position:absolute;inset-inline-end:14px;top:10px;font:800 26px 'Alexandria';color:rgba(255,90,54,.35)}
-.bq .flow b{display:block;font-size:16px}
-.bq .flow span{color:var(--soft);font-size:14px}
-.bq .flow .owned{border-color:var(--hot)}
+/* tables */
+.bq .tbl{overflow-x:auto;margin-top:26px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.bq table{border-collapse:collapse;width:100%;font-size:15px}
+.bq .tbl.w table{min-width:780px}
+.bq th,.bq td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
+.bq thead th{background:var(--zone);font-weight:700;font-size:14px}
+.bq tbody tr:last-child td{border-bottom:0}
+.bq td.y,.bq td.m,.bq td.x{font-weight:600;font-size:14.5px}
+.bq td.y{color:var(--ok)}.bq td.m{color:var(--warn)}.bq td.x{color:var(--bad)}
+.bq td.y::before{content:"✓ "}.bq td.x::before{content:"✕ "}.bq td.m::before{content:"◐ "}
+.bq th .lg,.bq th .wm{margin-bottom:4px}
+.bq .colus{background:var(--hotz)!important}
+.bq .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:28px}
+.bq .opt.rec{border:2px solid var(--hot);box-shadow:0 18px 50px rgba(255,90,54,.15)}
 
-/* bars */
-.bq .bars{display:grid;gap:12px;margin-top:30px}
-.bq .bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:15px}
-@media(max-width:560px){.bq .bar{grid-template-columns:1fr 80px}.bq .bar .t{grid-column:1/-1;order:3}}
-.bq .bar .t{height:14px;background:var(--s2);border-radius:99px;overflow:hidden;position:relative}
-.bq .bar .t i{position:absolute;inset-block:0;inset-inline-start:var(--a);width:var(--w);background:var(--hot);border-radius:99px}
-.bq .bar .v{text-align:end;color:var(--soft)}
+/* tools */
+.bq .tools{display:grid;gap:18px;margin-top:30px}
+.bq .tg{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.bq .tg>h3{padding:14px 18px;background:var(--zone);font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bq .tg>h3 small{font:500 14px 'IBM Plex Sans Arabic';color:var(--soft)}
+.bq .tr{display:grid;grid-template-columns:150px minmax(0,1.4fr) minmax(0,1fr) 110px;gap:14px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);font-size:15px}
+.bq .tr .who{display:flex;align-items:center;min-height:34px}
+.bq .tr .use{color:var(--ink)}.bq .tr .cost{color:var(--soft);font-size:14px}
+@media(max-width:760px){.bq .tr{grid-template-columns:1fr auto}.bq .tr .use,.bq .tr .cost{grid-column:1/-1}}
 
-/* screens */
-.bq .scrList{columns:3 220px;column-gap:24px;margin-top:14px;font-size:15px;color:var(--soft)}
-.bq .scrList li{break-inside:avoid;padding:3px 0}
-.bq .scrList li b{color:var(--ink);font-weight:500}
-.bq .scrList li em{font-style:normal;font-size:12px;color:var(--sky);margin-inline-start:6px}
+/* sitemap */
+.bq .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:30px}
+.bq .mapc{border-radius:18px;padding:20px;background:#fff;border:1px solid var(--line)}
+.bq .mapc h3{display:flex;align-items:center;gap:10px}
+.bq .mapc h3 i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font:800 14px 'Alexandria'}
+.bq .tree{margin-top:12px;border-inline-start:2px solid var(--line);padding-inline-start:14px;display:grid;gap:10px}
+.bq .tree>li>span{font-weight:700;font-size:15px}
+.bq .tree ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bq .tree a{font-size:13.5px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:3px 9px;background:var(--zone);cursor:pointer}
+.bq .tree a:hover{border-color:var(--hot);color:var(--hot2)}
+.bq .tree a b{font:700 12px 'IBM Plex Sans Arabic';color:var(--faint);margin-inline-end:4px;direction:ltr;unicode-bidi:isolate}
 
-/* road */
-.bq .road{display:grid;gap:12px;margin-top:32px}
-.bq .ph{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:600px){.bq .ph{grid-template-columns:1fr}}
-.bq .ph .w{font:800 15px 'Alexandria';color:var(--hot);padding-top:18px}
+/* gallery */
+.bq .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;position:sticky;top:60px;z-index:5;background:var(--zone);padding-block:10px}
+.bq .tabs button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 15px 'IBM Plex Sans Arabic';cursor:pointer;color:var(--ink)}
+.bq .tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bq .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 22px;margin-top:22px;justify-items:center}
+.bq .gal.dsk{grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));justify-items:stretch}
+.bq .fig{display:flex;flex-direction:column;gap:12px;width:100%;align-items:center;scroll-margin-top:140px}
+.bq .gal.dsk .fig{align-items:stretch}
+.bq .fig figcaption{width:100%;max-width:330px}
+.bq .gal.dsk .fig figcaption{max-width:none}
+.bq .fig figcaption b{font:700 16px 'Alexandria';display:block}
+.bq .fig figcaption b em{font-style:normal;color:var(--hot2);margin-inline-end:6px;direction:ltr;unicode-bidi:isolate}
+.bq .fig figcaption span{font-size:14px;color:var(--soft)}
+.bq .fig.flash .ph,.bq .fig.flash .dk{box-shadow:0 0 0 4px var(--hot)}
+
+/* ===== mockup system ===== */
+.bq .ph{width:300px;flex:none;background:#0B0D12;border-radius:42px;padding:9px;box-shadow:0 24px 60px rgba(18,21,31,.28)}
+.bq .ps{position:relative;height:620px;border-radius:34px;overflow:hidden;background:#fff;color:#12151F;font-size:12px;line-height:1.5;display:flex;flex-direction:column}
+.bq .sb{display:flex;justify-content:space-between;padding:10px 22px 4px;font:600 11px 'IBM Plex Sans Arabic';direction:ltr}
+.bq .sb i{font-style:normal;letter-spacing:1px}
+.bq .ps .body{flex:1;overflow:hidden;padding:4px 14px 10px;display:flex;flex-direction:column;gap:9px}
+.bq .ah{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px 8px}
+.bq .ah b{font:800 15px 'Alexandria'}
+.bq .ah .lgo{display:flex;align-items:center;gap:6px;font:800 16px 'Alexandria'}
+.bq .ah .lgo i{width:22px;height:22px;border-radius:7px;background:var(--hot);display:grid;place-items:center}
+.bq .ic{width:30px;height:30px;border-radius:10px;background:var(--zone);display:grid;place-items:center;flex:none}
+.bq .ic svg,.bq .ti svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bq .srch{display:flex;align-items:center;gap:6px;background:var(--zone);border-radius:11px;padding:8px 10px;color:var(--faint)}
+.bq .box{border:1px solid var(--line);border-radius:14px;padding:10px}
+.bq .box.hot{background:var(--ink);color:#fff;border:0}
+.bq .inp{border:1.5px solid var(--line);border-radius:11px;padding:8px 10px;font:600 15px 'IBM Plex Sans Arabic';direction:ltr;text-align:center;background:#fff;color:var(--ink)}
+.bq .inp.on{border-color:var(--hot)}
+.bq .ops{display:flex;gap:6px;justify-content:space-between;align-items:center}
+.bq .ops span{flex:1;height:30px;border-radius:9px;background:#fff;display:grid;place-items:center;padding:3px}
+.bq .ops img{max-height:22px}
+.bq .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.bq .tl{border-radius:13px;padding:9px 6px;text-align:center;font-weight:600;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--zone)}
+.bq .tl .ti{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.bq .ban{border-radius:14px;padding:12px;background:var(--hot);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bq .ban b{font:800 14px 'Alexandria';display:block}
+.bq .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bq .sh{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:13px}
+.bq .sh a{font-weight:500;font-size:11px;color:var(--hot2);text-decoration:none}
+.bq .hs{display:flex;gap:8px;overflow:hidden}
+.bq .gc{flex:none;width:96px;border-radius:13px;overflow:hidden;border:1px solid var(--line)}
+.bq .gc .art{height:62px;display:grid;place-items:center}
+.bq .gc .art img{height:26px;filter:brightness(0) invert(1)}
+.bq .gc div:last-child{padding:5px 7px;font-size:10.5px}
+.bq .gc div:last-child b{display:block;font-size:11.5px}
+.bq .tbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:6px 4px 14px;font-size:10px;color:var(--faint);text-align:center}
+.bq .tbar span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.bq .tbar span.on{color:var(--hot2);font-weight:700}
+.bq .tbar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bq .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bq .chip{border:1.5px solid var(--line);border-radius:11px;padding:7px 4px;text-align:center;font-weight:700;font-size:13px;background:#fff}
+.bq .chip small{display:block;font-weight:500;font-size:10px;color:var(--faint)}
+.bq .chip.on{border-color:var(--hot);background:var(--hotz)}
+.bq .pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:600;background:var(--zone);color:var(--soft)}
+.bq .pill.g{background:var(--okz);color:var(--ok)}.bq .pill.h{background:var(--hotz);color:var(--hot2)}.bq .pill.w{background:var(--warnz);color:var(--warn)}
+.bq .cta2{margin-top:auto;border-radius:13px;background:var(--hot);color:#fff;text-align:center;font:700 14px 'IBM Plex Sans Arabic';padding:11px}
+.bq .cta2.dark{background:var(--ink)}
+.bq .cta2.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.bq .sar{display:inline-flex;align-items:center;gap:2px;direction:ltr;unicode-bidi:isolate;font-weight:700}
+.bq .sar img{height:.82em;width:auto}
+.bq .li{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}
+.bq .li:last-child{border-bottom:0}
+.bq .li .gr{flex:1}
+.bq .li .gr b{display:block;font-size:12.5px}
+.bq .li .gr span{color:var(--faint);font-size:10.5px}
+.bq .card3d{height:118px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#fff;position:relative;overflow:hidden}
+.bq .card3d::after{content:"";position:absolute;inset-inline-end:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12)}
+.bq .card3d img{height:28px;filter:brightness(0) invert(1);align-self:flex-start}
+.bq .step{display:flex;gap:8px;align-items:center;font-size:12px}
+.bq .step i{width:16px;height:16px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--ok);color:#fff;font-style:normal;font-size:10px}
+.bq .step.p i{background:#fff;border:2px solid var(--line)}
+.bq .code{border:2px dashed var(--ok);background:var(--okz);border-radius:14px;padding:10px;text-align:center}
+.bq .code b{display:block;direction:ltr;font:700 17px ui-monospace,Menlo,monospace;letter-spacing:1.5px}
+.bq .phn{border-radius:14px;background:linear-gradient(160deg,#EEF0F5,#D9DCE5);display:grid;place-items:center}
+.bq .demo{font-size:10px;color:var(--faint);text-align:center}
+.bq .seg{display:flex;background:var(--zone);border-radius:10px;padding:3px;gap:3px;font-size:11.5px;font-weight:600}
+.bq .seg span{flex:1;text-align:center;padding:5px;border-radius:8px;color:var(--soft)}
+.bq .seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bq .otp{display:flex;gap:6px;justify-content:center;direction:ltr}
+.bq .otp span{width:34px;height:42px;border:1.5px solid var(--line);border-radius:10px;display:grid;place-items:center;font:700 17px 'IBM Plex Sans Arabic'}
+.bq .otp span.on{border-color:var(--hot)}
+.bq .bar{height:7px;border-radius:9px;background:var(--zone);overflow:hidden}
+.bq .bar i{display:block;height:100%;background:var(--hot);border-radius:9px}
+
+/* desktop admin */
+.bq .dk{container-type:inline-size;width:100%;border-radius:14px;overflow:hidden;border:1px solid #D9DCE5;box-shadow:0 20px 50px rgba(18,21,31,.14);background:#fff}
+.bq .dkb{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#EDEFF4;direction:ltr}
+.bq .dkb i{width:9px;height:9px;border-radius:50%;background:#C9CDD8}
+.bq .dkb span{flex:1;text-align:center;font-size:11px;color:var(--faint);background:#fff;border-radius:6px;padding:2px 8px;margin-inline:30px}
+.bq .dks{display:grid;grid-template-columns:20% 1fr;font-size:clamp(6.5px,1.62cqi,12px);line-height:1.5;aspect-ratio:16/10.4;overflow:hidden;color:var(--ink)}
+.bq .side{background:var(--ink);color:#B9BFCD;padding:1.2em .9em;display:flex;flex-direction:column;gap:.3em}
+.bq .side .lgo{display:flex;align-items:center;gap:.5em;color:#fff;font:800 1.35em 'Alexandria';margin-bottom:.8em}
+.bq .side .lgo i{width:1.6em;height:1.6em;border-radius:.45em;background:var(--hot)}
+.bq .side span{padding:.45em .7em;border-radius:.6em;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bq .side span.on{background:#262B3A;color:#fff;font-weight:600}
+.bq .side span b{float:inline-end;background:var(--hot);color:#fff;border-radius:99px;padding:0 .5em;font-size:.85em}
+.bq .main{padding:1.2em 1.4em;display:flex;flex-direction:column;gap:1em;overflow:hidden;background:#F7F8FA}
+.bq .mh{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.bq .mh b{font:800 1.5em 'Alexandria'}
+.bq .mh span{font-size:.95em;color:var(--faint)}
+.bq .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em}
+.bq .kpi{background:#fff;border:1px solid var(--line);border-radius:.9em;padding:.8em .9em}
+.bq .kpi span{color:var(--faint);font-size:.9em;display:block}
+.bq .kpi b{font:800 1.55em 'Alexandria';display:block;direction:ltr;text-align:right}
+.bq .kpi em{font-style:normal;font-size:.85em;color:var(--ok)}
+.bq .kpi em.bad{color:var(--bad)}
+.bq .pn{background:#fff;border:1px solid var(--line);border-radius:.9em;padding:.9em 1em;overflow:hidden}
+.bq .pn h4{font:700 1.08em 'Alexandria';margin-bottom:.6em;display:flex;justify-content:space-between}
+.bq .pn h4 small{font:500 .85em 'IBM Plex Sans Arabic';color:var(--faint)}
+.bq .cols{display:grid;gap:1em}
+.bq .t{width:100%;border-collapse:collapse;font-size:1em}
+.bq .t th,.bq .t td{padding:.45em .5em;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+.bq .t th{font-weight:600;color:var(--faint);background:none;font-size:.9em}
+.bq .t tr:last-child td{border-bottom:0}
+.bq .st{display:inline-block;border-radius:99px;padding:.05em .7em;font-size:.88em;font-weight:600;background:var(--zone);color:var(--soft)}
+.bq .st.g{background:var(--okz);color:var(--ok)}.bq .st.r{background:#FDECEC;color:var(--bad)}.bq .st.w{background:var(--warnz);color:var(--warn)}.bq .st.h{background:var(--hotz);color:var(--hot2)}
+.bq .vb{display:flex;align-items:flex-end;gap:.35em;height:8em}
+.bq .vb i{flex:1;background:var(--hot);border-radius:.3em .3em 0 0;opacity:.85}
+.bq .vb i.k{background:var(--ink)}
+.bq .kb{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;flex:1}
+.bq .kc{background:#EEF0F5;border-radius:.9em;padding:.7em;display:flex;flex-direction:column;gap:.5em}
+.bq .kc>b{font-size:1em;display:flex;justify-content:space-between}
+.bq .kt{background:#fff;border-radius:.7em;padding:.55em .7em;border:1px solid var(--line);font-size:.95em}
+.bq .kt b{display:block}
+.bq .kt span{color:var(--faint);font-size:.88em}
+.bq .kt.r{border-inline-start:.3em solid var(--bad)}
+.bq .hb{height:.6em;border-radius:1em;background:var(--zone);overflow:hidden;min-width:5em}
+.bq .hb i{display:block;height:100%;border-radius:1em;background:var(--ok)}
+.bq .hb i.w{background:var(--warn)}.bq .hb i.r{background:var(--bad)}
+.bq .tl2{display:grid;gap:.5em;border-inline-start:.2em solid var(--line);padding-inline-start:.9em}
+.bq .tl2 div{position:relative}
+.bq .tl2 div::before{content:"";position:absolute;inset-inline-start:-1.25em;top:.45em;width:.7em;height:.7em;border-radius:50%;background:var(--ok)}
+.bq .tl2 div span{color:var(--faint);font-size:.9em;margin-inline-start:.5em}
+.bq .fld{display:flex;justify-content:space-between;align-items:center;padding:.5em 0;border-bottom:1px solid var(--line)}
+.bq .fld b{font-weight:600}
+.bq .fld span{background:var(--zone);border-radius:.5em;padding:.15em .7em;direction:ltr}
+.bq .tg2{width:2.2em;height:1.2em;border-radius:1em;background:var(--ok);position:relative;display:inline-block}
+.bq .tg2::after{content:"";position:absolute;top:.15em;right:.15em;width:.9em;height:.9em;border-radius:50%;background:#fff}
+.bq .bub{max-width:70%;padding:.55em .8em;border-radius:.9em;background:#fff;border:1px solid var(--line)}
+.bq .bub.me{align-self:flex-end;background:var(--ink);color:#fff;border:0}
+
+/* engine flow */
+.bq .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:30px}
+.bq .flow div{border-radius:16px;padding:16px;background:#1B1F2C;border:1px solid #2B3142}
+.bq .flow b{display:block;font:700 16px 'Alexandria';color:#fff}
+.bq .flow span{color:#B9BFCD;font-size:14px}
+.bq .flow em{font-style:normal;font:800 13px 'Alexandria';color:var(--hot)}
+
+/* money */
+.bq .pk{display:flex;flex-direction:column;gap:12px}
+.bq .pk .pr{font:800 clamp(24px,2.6vw,32px)/1.2 'Alexandria';direction:ltr;text-align:right;white-space:nowrap}
+.bq .pk .pr small{font:500 15px 'IBM Plex Sans Arabic';color:var(--soft)}
+.bq .pk ul{display:grid;gap:6px;font-size:15px;color:var(--soft)}
+.bq .pk li::before{content:"✓";color:var(--ok);font-weight:700;margin-inline-end:8px}
+.bq .hbar{display:grid;gap:10px;margin-top:20px}
+.bq .hr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:15px}
+.bq .hr .t2{height:14px;background:var(--zone);border-radius:99px;overflow:hidden}
+.bq .hr .t2 i{display:block;height:100%;background:var(--hot);border-radius:99px}
+.bq .hr .v{text-align:end;color:var(--soft)}
+@media(max-width:560px){.bq .hr{grid-template-columns:1fr 80px}.bq .hr .t2{grid-column:1/-1;order:3}}
+.bq .proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:220px;margin-top:26px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.bq .proj div{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%;position:relative}
+.bq .proj i{display:block;border-radius:6px 6px 0 0;background:#FFD0C2}
+.bq .proj i.gp{background:var(--hot);position:absolute;bottom:0;inset-inline:20%;border-radius:4px 4px 0 0}
+.bq .proj i.neg{background:#E4E6EC}
+.bq .projL{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:12.5px;color:var(--faint);text-align:center;margin-top:6px}
+.bq .key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--soft);margin-top:12px}
+.bq .key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-inline-end:6px;vertical-align:-1px}
+.bq .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:26px}
+.bq .big div{border-radius:16px;padding:18px;background:var(--zone)}
+.bq .big b{display:block;font:800 28px/1.2 'Alexandria';direction:ltr;text-align:right}
+.bq .big span{font-size:14px;color:var(--soft)}
+.bq .big .h{background:var(--hot);color:#fff}.bq .big .h span{color:#FFE6DE}
+
+/* go-live */
+.bq .wire{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px;align-items:stretch}
+.bq .wn{border-radius:16px;padding:16px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.bq .wn h4{font:700 15.5px 'Alexandria'}
+.bq .wn code{font:600 13.5px ui-monospace,Menlo,monospace;direction:ltr;background:var(--zone);border-radius:6px;padding:2px 6px;align-self:flex-start;overflow-wrap:anywhere}
+.bq .wn p{font-size:14px;color:var(--soft)}
+.bq .wn.c{border:2px solid var(--hot)}
+.bq .chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin-top:30px}
+.bq .cg{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}
+.bq .cg h3{display:flex;align-items:center;gap:10px;font-size:18px}
+.bq .cg h3 i{font-style:normal;width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 14px 'Alexandria';flex:none}
+.bq .cg .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.bq .cg ul{display:grid;gap:8px;margin-top:10px}
+.bq .cg li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:15px;color:var(--soft)}
+.bq .cg li::before{content:"";width:16px;height:16px;border:2px solid #C9CDD8;border-radius:5px;margin-top:5px}
+.bq .cg li b{color:var(--ink);font-weight:600}
+.bq .road{display:grid;gap:12px;margin-top:30px}
+.bq .ph2{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:620px){.bq .ph2{grid-template-columns:1fr}}
+.bq .ph2 .w{font:800 15px 'Alexandria';color:var(--hot2);padding-top:20px}
 .bq .names{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.bq .names span{background:var(--s2);border-radius:12px;padding:6px 14px;font-size:15px}
+.bq .names span{background:var(--zone);border-radius:12px;padding:6px 14px;font-size:15px}
 .bq .names span.c{background:var(--hot);color:#fff;font-weight:700}
 .bq footer{padding:40px 0 60px;color:var(--faint);font-size:14px;border-top:1px solid var(--line)}
-@media(prefers-reduced-motion:reduce){.bq *{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 
-<div class="bq">
-<nav class="nav" aria-label="أقسام الصفحة"><div class="wrap">
-<a href="#top">باقتك</a><a href="#finding">الفكرة</a><a href="#lines">ماذا نبيع</a><a href="#customers">العملاء</a><a href="#platforms">سلة وزد</a><a href="#engine">المحرك</a><a href="#fraud">الأمان</a><a href="#suppliers">الربط</a><a href="#features">المزايا</a><a href="#screens">الشاشات</a><a href="#money">الأرقام</a><a href="#market">المنافسون</a><a href="#rules">الأنظمة</a><a href="#plan">الخطة</a><a href="#next">الخطوة التالية</a><a href="#names">الأسماء</a><a href="#questions">الأسئلة</a>
-</div></nav>
+<div class="bq" id="bq">
+<header class="top"><div class="wrap">
+<a class="mark" href="#top"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>باقتك</a>
+<nav aria-label="أقسام المقترح">
+<a href="#decide">الخلاصة</a><a href="#sell">ماذا نبيع</a><a href="#platforms">سلة وزد</a><a href="#tools">كل الأدوات</a><a href="#sitemap">خريطة الموقع</a><a href="#screens">الشاشات</a><a href="#engine">المحرك</a><a href="#money">التكلفة</a><a href="#golive">التشغيل والربط</a><a href="#market">المنافسون</a><a href="#plan">الخطة</a><a href="#next">القرارات</a>
+</nav>
+</div></header>
 
 <section class="hero" id="top"><div class="wrap">
-<div class="brand"><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>باقتك <span class="pill">Baqatak</span></div>
 <div class="heroG">
 <div>
-<p class="eyebrow">مقترح مشروع · ديسمبر ٢٠٢٦ · مسودة للنقاش</p>
-<h1>شحن، خط، أو جوال. <em>في ثواني.</em></h1>
-<p class="lead">متجر سعودي واحد لبطاقات شحن الجوال والألعاب ومتاجر التطبيقات، والشرائح والـ eSIM للسفر، والجوالات والراوترات والإكسسوارات. الكود يصل في ثوانٍ، وإن تأخر يُسترد المبلغ تلقائياً.</p>
-<div class="cta"><a class="btn p" href="#platforms">سلة أم زد أم منصتنا؟</a><a class="btn q" href="#plan">الخطة والمراحل</a></div>
-<div class="facts">
-<div class="fact"><b class="n">4</b><span>أقسام: بطاقات، eSIM، أجهزة، شرائح</span></div>
-<div class="fact"><b class="n">10s</b><span>وعد تسليم الكود</span></div>
-<div class="fact"><b class="n">44</b><span>شاشة في الخطة، ٣٠ منها للإطلاق</span></div>
-<div class="fact"><b>٢–٤ أسابيع</b><span>إلى أول طلب على سلة</span></div>
+<p class="kick" style="color:#FFE6DE">مقترح مشروع · ديسمبر ٢٠٢٦ · للنقاش</p>
+<h1>شحن، خط، أو جوال. في ثواني.</h1>
+<p class="lead">باقتك متجر سعودي واحد لبطاقات شحن الجوال والألعاب ومتاجر التطبيقات، وشرائح eSIM للسفر، والجوالات والراوترات والإكسسوارات. يحتوي هذا المقترح خريطة الموقع وتصميم كل شاشة، ومقارنة كل الأدوات، والتكلفة، وكل خطوة لازمة لتشغيل المتجر وربطه بالدفع والشحن والنطاق.</p>
+<div class="cta"><a class="btn w" href="#screens">شاهد الشاشات</a><a class="btn o" href="#money">التكلفة والباقات</a></div>
 </div>
+<div class="heroPh" id="heroPh"></div>
 </div>
-<div>
-<div class="phone"><div class="scr" id="demo">
-<div class="top">باقتك <i>اشحن أي رقم</i></div>
-<label for="num">رقم الجوال</label>
-<input id="num" inputmode="numeric" maxlength="10" value="0551234567" aria-describedby="op">
-<div class="op" id="op"></div>
-<div class="chips" id="chips"></div>
-<button class="pay" id="pay" type="button">ادفع بمدى</button>
-<div class="steps" id="steps" hidden>
-<div>تم الدفع</div><div>فحص الأمان</div><div>إصدار الكود من المورّد</div><div>أُرسل برسالة وواتساب</div>
-</div>
-<div class="code" id="code" hidden><small>كود الشحن</small><b id="cv"></b><small id="ct"></small></div>
-</div></div>
-<p class="demoNote">عرض توضيحي: الأرقام والأكواد مثال فقط. المشغّل يُخمَّن من بادئة الرقم، والرقم المنقول بين الشركات يُسأل عنه العميل.</p>
-</div>
+</div></section>
+<div class="deep"><div class="wrap"><div class="facts afterHero" style="margin-top:0">
+<div><b class="n">44</b><span>شاشة مصممة: ١٨ للمتجر، ١٠ للحساب، ١٦ للوحة التشغيل</span></div>
+<div><b class="n">10s</b><span>وعد تسليم الكود، وإلا يُسترد المبلغ</span></div>
+<div><b>١٠–١٢ أسبوعاً</b><span>إلى المتجر الكامل مع المحرك</span></div>
+<div><b>٢–٤ أسابيع</b><span>إلى أول طلب حقيقي على سلة</span></div>
+</div></div></div>
+
+<section id="decide"><div class="wrap">
+<p class="kick">الخلاصة</p>
+<h2>نطلق المتجر على سلة خلال شهر، ونبني بجانبه المحرك الذي يسلّم الأكواد ويحمي من الاحتيال.</h2>
+<p class="lead">فتح متجر بطاقات أمر سهل، ويوجد منها المئات. أكثر ما يشكو منه العملاء: كود تأخر، أو كود لا يعمل، أو دعم لا يرد. وأكثر ما يُفلس هذه المتاجر: شراء أكواد الألعاب ببطاقات مسروقة. سلة تتولى الواجهة والأجهزة والدفع والفواتير، ومحركنا يتولى ما لا تفعله أي منصة جاهزة.</p>
+<div class="dec">
+<div class="card"><b>١ · المنصة</b><h3 style="margin-top:6px">سلة ومحرك باقتك</h3><p>أسرع طريق لطلبات حقيقية، مع امتلاكنا للجزء الصعب. المحرك ينتقل معنا إن غيّرنا المنصة.</p></div>
+<div class="card"><b>٢ · الاستثمار</b><h3 style="margin-top:6px">١٤٨–١٨٣ ألف ر.س للبناء</h3><p>للباقة الموصى بها، ويُضاف إليها رأس مال عامل لأرصدة الموردين ومخزون الأجهزة. التفاصيل في قسم التكلفة.</p></div>
+<div class="card"><b>٣ · من جهتكم</b><h3 style="margin-top:6px">سجل تجاري، ورقم ضريبي، وحساب بنكي</h3><p>بوابات الدفع وتابي وتمارا والموردون لا يفعّلون الحساب بدونها.</p></div>
+<div class="card"><b>٤ · الاسم</b><h3 style="margin-top:6px">باقتك · Baqatak</h3><p>baqatak.com وbaqatak.sa كانا متاحين في ٢٠ ديسمبر ٢٠٢٦. بقي فحص العلامة التجارية وحسابات التواصل.</p></div>
 </div>
 </div></section>
 
-<section id="finding"><div class="wrap">
-<p class="eyebrow">ما وجدناه</p>
-<h2>فتح متجر بطاقات أمر سهل، والصعب هو تسليم كود صحيح بسرعة دون أن يُسرق المتجر.</h2>
-<p class="lead">في السعودية اليوم مئات متاجر البطاقات على سلة وزد، ومعها لايك كارد وون كارد وبطاقاتي ورصيد. أكثر ما يشكو منه العملاء: كود تأخر، وكود لا يعمل، ودعم لا يرد. وأكثر ما يُفلس هذه المتاجر: شراء أكواد الألعاب ببطاقات مسروقة.</p>
-<div class="grid g3">
-<div class="card"><span class="pill h">الوعد ١</span><h3 style="margin-top:10px">الكود خلال ١٠ ثوانٍ</h3><p>يُصدَر الكود من المورّد مباشرة، ويوجد مورّد احتياطي ومخزون صغير. إن تأخر الكود يُسترد المبلغ تلقائياً.</p></div>
-<div class="card"><span class="pill h">الوعد ٢</span><h3 style="margin-top:10px">كود يعمل أو نستبدله</h3><p>نشتري من موزعين معتمدين فقط. زر «الكود لم يعمل» يفتح بلاغاً مع المورّد مباشرة.</p></div>
-<div class="card"><span class="pill h">الوعد ٣</span><h3 style="margin-top:10px">إنسان على واتساب خلال ٥ دقائق</h3><p>صندوق دعم بمؤقتات لكل محادثة، مربوط بالطلب.</p></div>
-</div>
-</div></section>
-
-<section id="lines"><div class="wrap">
-<p class="eyebrow">ماذا نبيع</p>
+<section id="sell" class="zone"><div class="wrap">
+<p class="kick">ماذا نبيع</p>
 <h2>أربعة أقسام: ثلاثة تبدأ يوم الإطلاق، والرابع ينتظر اتفاقاً مع مشغّل.</h2>
-<div class="grid g4">
-<div class="card line" style="--c:var(--hot)"><span class="pill g">الإطلاق</span><h3>بطاقات رقمية</h3><ul><li>سوا، موبايلي، زين، سلام، فيرجن، ليبارا</li><li>بلايستيشن، إكس بوكس، ببجي، فري فاير</li><li>آيتونز، قوقل بلاي</li><li>نون، أمازون، نتفليكس، شاهد</li></ul></div>
-<div class="card line" style="--c:var(--sky)"><span class="pill g">الإطلاق</span><h3>eSIM للسفر</h3><ul><li>أهم ٣٠ وجهة للمسافر السعودي</li><li>فحص توافق الجوال قبل الدفع</li><li>تثبيت بضغطة أو QR</li><li>هامش هو الأعلى بين الأقسام</li></ul></div>
-<div class="card line" style="--c:#A78BFA"><span class="pill g">الإطلاق</span><h3>أجهزة وإكسسوارات</h3><ul><li>٣٠–٦٠ جهازاً مختاراً، لا كل شيء</li><li>راوترات وماي فاي</li><li>شواحن، كفرات، سماعات</li><li>تابي وتمارا للتقسيط</li></ul></div>
-<div class="card line" style="--c:var(--warn)"><span class="pill w">بعد اتفاق المشغّل</span><h3>شرائح محلية</h3><ul><li>شريحة وeSIM محلية عبر نفاذ</li><li>نقل الرقم</li><li>عمولة على كل خط</li><li>مبنية على دراسة مشروع صلة</li></ul></div>
-</div>
-</div></section>
-
-<section id="customers"><div class="wrap">
-<p class="eyebrow">لمن نبيع</p>
-<h2>خمسة أنواع من العملاء، ولكل نوع سبب مختلف ليعود إلينا.</h2>
-<div class="grid g3">
-<div class="card"><span class="pill h">الأكبر عدداً</span><h3 style="margin-top:10px">المقيمون أصحاب الدفع المسبق</h3><p>يشترون الشحن وباقات البيانات وبطاقات ليبارا وسلام وفيرجن وجوالات اقتصادية. يريدون السرعة، والإنجليزية بجانب العربية (ثم الأردية والهندية)، والدفع بمدى وSTC Pay.</p></div>
-<div class="card"><span class="pill h">الأعلى ربحاً</span><h3 style="margin-top:10px">اللاعبون من ١٤ إلى ٣٠ سنة</h3><p>بلايستيشن، وإكس بوكس، وشدّات ببجي، وفري فاير، وروبلوكس، وستيم. يهمهم السعر والسرعة ونقاط الولاء.</p></div>
-<div class="card"><span class="pill s">موسمي</span><h3 style="margin-top:10px">المسافرون</h3><p>eSIM السفر أو راوتر ماي فاي. يشترون مرة قبل الرحلة، ويحتاجون مساعدة في التثبيت.</p></div>
-<div class="card"><span class="pill s">المناسبات</span><h3 style="margin-top:10px">من يشترون هدية</h3><p>بطاقات آيتونز وقوقل بلاي والتسوق، تُرسل لرقم آخر مع رسالة.</p></div>
-<div class="card"><span class="pill">لاحقاً</span><h3 style="margin-top:10px">المحلات الصغيرة</h3><p>أكواد بالجملة بخصم، عبر بوابة للموزعين برصيد يُشحن بتحويل بنكي.</p></div>
-<div class="card" style="border-color:var(--hot)"><h3>كيف يدور العمل</h3><p>الشحن يجلب العميل كل شهر، ونقاطه تخفض سعر بطاقة اللعبة التالية. الألعاب وeSIM يجلبان الربح، والأجهزة والإكسسوارات تأتي من عميل يثق بنا من قبل.</p></div>
-</div>
+<div class="grid g2" id="lines"></div>
 </div></section>
 
 <section id="platforms"><div class="wrap">
-<p class="eyebrow">مقارنة المنصات</p>
+<p class="kick">مقارنة المنصات</p>
 <h2>سلة وزد ممتازتان للمتجر والدفع والشحن، ولا تفعل أيٌّ منهما الأجزاء الثلاثة التي يقوم عليها المشروع.</h2>
-<div class="tbl"><table>
-<thead><tr><th>ما نحتاجه</th><th>سلة</th><th>زد</th><th>شوبيفاي</th><th>منصتنا</th></tr></thead>
-<tbody>
-<tr><td>متجر عربي وثقة سعودية وإطلاق سريع</td><td class="y">نعم</td><td class="y">نعم</td><td class="m">بقالب (عندنا رواج)</td><td class="m">نبنيه</td></tr>
-<tr><td>مدى، Apple Pay، STC Pay، تابي، تمارا</td><td class="y">مدمج</td><td class="y">مدمج</td><td class="m">تطبيقات</td><td class="y">ميسر / هايبرباي</td></tr>
-<tr><td>فاتورة زاتكا والضريبة</td><td class="y">نعم</td><td class="y">نعم</td><td class="m">تطبيق</td><td class="m">نربطها</td></tr>
-<tr><td>شحن الأجهزة والدفع عند الاستلام</td><td class="y">نعم</td><td class="y">نعم</td><td class="m">تطبيقات</td><td class="m">نربطها</td></tr>
-<tr><td>منتج بطاقة رقمية يظهر كوده بعد الدفع</td><td class="y">نعم، والأكواد تُرفع يدوياً</td><td class="m">يُتحقق منه</td><td class="m">تطبيقات</td><td class="y">نعم</td></tr>
-<tr><td>إصدار الكود لحظياً من API المورّد</td><td class="x">يحتاج تطبيقاً</td><td class="x">يحتاج تطبيقاً</td><td class="x">يحتاج تطبيقاً</td><td class="y">نعم</td></tr>
-<tr><td>قواعد مكافحة الاحتيال للأكواد</td><td class="m">جزئي</td><td class="m">جزئي</td><td class="m">تطبيقات</td><td class="y">كاملة</td></tr>
-<tr><td>تسليم eSIM السفر</td><td class="m">تطبيق</td><td class="m">تطبيق</td><td class="m">تطبيق</td><td class="y">نعم</td></tr>
-<tr><td>شريحة محلية مع نفاذ وتفعيل المشغّل</td><td class="x">لا</td><td class="x">لا</td><td class="x">لا</td><td class="y">الخيار الوحيد</td></tr>
-<tr><td>محفظة لنقاط البيع والموزعين</td><td class="x">لا</td><td class="x">لا</td><td class="x">لا</td><td class="y">نعم</td></tr>
-<tr><td>الاشتراك الشهري</td><td>باقة مجانية وباقات مدفوعة، تقريباً ٩٩–٣٩٩ ر.س</td><td>تقريباً ١٤٩–٥٩٩ ر.س</td><td>من ٣٩ دولاراً مع التطبيقات</td><td>استضافة ووقت الفريق</td></tr>
-<tr><td>حتى أول طلب</td><td><b class="y">١–٢ أسبوع</b></td><td>١–٢ أسبوع</td><td>٢–٣ أسابيع</td><td>٨–١٢ أسبوعاً</td></tr>
-</tbody></table></div>
-<p class="note">أسعار الباقات تختلف بين المصادر المنشورة ولم نتحقق منها بعد؛ تُراجع على salla.sa وzid.sa قبل القرار. بين المنصتين نرجّح سلة: سوقها أكبر، وفيها نوع «بطاقة رقمية» وتطبيقات لتسليم الأكواد، وعندنا قالب سلة جاهز.</p>
-<div class="grid g3">
-<div class="card"><span class="pill">الخيار ١</span><h3 style="margin-top:10px">سلة فقط</h3><p>الأرخص والأسرع، لكن الأكواد تُدخل يدوياً، والحماية من الاحتيال ضعيفة، ولا شرائح. يتوقف عن النمو بعد مئات الطلبات يومياً.</p></div>
-<div class="card" style="border-color:var(--hot)"><span class="pill h">الخيار ٢: ننصح به</span><h3 style="margin-top:10px">سلة ومحرك التسليم الخاص بنا</h3><p>سلة تتولى المتجر والأجهزة والدفع والفواتير، ومحركنا يتولى الأكواد والـ eSIM والأمان. ينتقل المحرك معنا إن غيّرنا المنصة.</p></div>
-<div class="card"><span class="pill">الخيار ٣</span><h3 style="margin-top:10px">منصتنا من اليوم الأول</h3><p>تحكم كامل وتطبيق ومحفظة للموزعين، لكن أول طلب بعد ٨–١٢ أسبوعاً، والدفع والفواتير والشحن مسؤوليتنا.</p></div>
-</div>
+<div class="tbl w" id="cmp"></div>
+<p class="note">أسعار الباقات تقريبية لأن المصادر المنشورة تختلف فيها، وتُراجع على salla.sa وzid.sa قبل القرار. تحققنا من زد في ٢٠ ديسمبر ٢٠٢٦: لديها نوع منتج «قسيمة» لكل كود فيه رقم سري ورقم تسلسلي وتاريخ انتهاء اختياري، ويُرفع يدوياً أو بملف أو عبر API. يصل الكود بالبريد أو الرسائل ويظهر في تفاصيل الطلب عندما يصبح «مكتمل»، وفي الإعدادات خيار يكمل الطلبات المدفوعة تلقائياً. الشرط: باقة Rise فأعلى. لكن زد، مثل سلة، تبيع من مخزون أكواد مرفوع مسبقاً، ولا تصدر الكود من المورّد لحظة الدفع. بين المنصتين ما زلنا نرجّح سلة: سوقها أكبر، وفيها تطبيقات لتسليم الأكواد، وعندنا قالب سلة جاهز. ميزة زد: إضافة الأكواد عبر API، فيستطيع محركنا تعبئة المخزون تلقائياً.</p>
+<div class="opts" id="opts"></div>
 </div></section>
 
-<section id="engine"><div class="wrap">
-<p class="eyebrow">محرك التسليم</p>
+<section id="tools" class="zone"><div class="wrap">
+<p class="kick">كل الأدوات</p>
+<h2>كل خدمة يعمل بها المتجر، واختيارنا في كل فئة، وتكلفتها التقريبية.</h2>
+<p class="lead">العلامة ✓ تعني اختيارنا للإطلاق، وبقية الخيارات بدائل أو إضافات لاحقة. التكاليف تقديرية وتُثبَّت بعروض الأسعار في المرحلة الأولى.</p>
+<div class="tools" id="toolsList"></div>
+</div></section>
+
+<section id="sitemap"><div class="wrap">
+<p class="kick">خريطة الموقع</p>
+<h2>كل صفحة في المتجر والحساب ولوحة التشغيل، وكيف تتصل ببعضها.</h2>
+<p class="lead">اضغط على أي صفحة لترى تصميمها.</p>
+<div class="map" id="map"></div>
+</div></section>
+
+<section id="screens" class="zone"><div class="wrap">
+<p class="kick">تصميم الشاشات</p>
+<h2>٤٤ شاشة بهوية باقتك، من الصفحة الرئيسية إلى لوحة الاحتيال.</h2>
+<p class="lead">المتجر والحساب مصممان للجوال أولاً، لأن أغلب المشترين يدخلون منه، ولوحة التشغيل مصممة للمكتب. الأرقام والأسماء داخل الشاشات بيانات توضيحية.</p>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" aria-selected="true" data-g="S" id="t-S">المتجر · ١٨</button>
+<button role="tab" aria-selected="false" data-g="A" id="t-A">حساب العميل · ١٠</button>
+<button role="tab" aria-selected="false" data-g="B" id="t-B">لوحة التشغيل · ١٦</button>
+</div>
+<div id="galS" class="gal" role="tabpanel" aria-labelledby="t-S"></div>
+<div id="galA" class="gal" role="tabpanel" aria-labelledby="t-A" hidden></div>
+<div id="galB" class="gal dsk" role="tabpanel" aria-labelledby="t-B" hidden></div>
+</div></section>
+
+<section id="engine" class="deep"><div class="wrap">
+<p class="kick" style="color:#FF8A6E">محرك باقتك</p>
 <h2>ما يحدث بين ضغطة «ادفع» وظهور الكود.</h2>
-<p class="lead">الجزء المميز من المشروع نبنيه بأنفسنا، ونتركه منفصلاً عن المنصة: يعمل مع سلة اليوم، ومع متجرنا وتطبيقنا لاحقاً دون إعادة كتابة.</p>
+<p class="lead">نبني هذا الجزء بأنفسنا ونفصله عن المنصة، فيعمل مع سلة اليوم، ومع متجرنا وتطبيقنا لاحقاً دون إعادة كتابة.</p>
 <div class="flow">
-<div><b>الدفع</b><span>سلة تؤكد الدفع وترسل إشعاراً للمحرك</span></div>
-<div class="owned"><b>فحص الأمان</b><span>OTP، و3D Secure، وسقف أول طلب، وحدود السرعة، وقوائم الحظر</span></div>
-<div class="owned"><b>الإصدار</b><span>المورّد الأول، ثم الاحتياطي، ثم المخزون المحلي</span></div>
-<div class="owned"><b>الخزنة</b><span>الأكواد مشفرة، والموظف يرى جزءاً منها فقط، وكل عرض مسجّل</span></div>
-<div class="owned"><b>التسليم</b><span>على الشاشة ورسالة نصية وواتساب وبريد</span></div>
-<div class="owned"><b>الضمان</b><span>لا كود خلال المهلة، يُسترد المبلغ مع كوبون اعتذار</span></div>
+<div><em>١</em><b>الدفع</b><span>سلة تؤكد الدفع وترسل إشعاراً للمحرك</span></div>
+<div><em>٢</em><b>فحص الأمان</b><span>OTP، و3D Secure، والسقوف، والسرعة، وقوائم الحظر</span></div>
+<div><em>٣</em><b>الإصدار</b><span>المورّد الأول، ثم الاحتياطي، ثم المخزون</span></div>
+<div><em>٤</em><b>الخزنة</b><span>تشفير، وعرض جزئي للموظف، وسجل لكل عرض</span></div>
+<div><em>٥</em><b>التسليم</b><span>الشاشة، والرسائل، وواتساب، والبريد</span></div>
+<div><em>٦</em><b>الضمان</b><span>إن لم يصدر الكود خلال المهلة يُسترد المبلغ تلقائياً</span></div>
 </div>
 <div class="grid g2">
-<div class="card"><h3>قواعد الأمان من اليوم الأول</h3><p>سقف أول طلب ٢٠٠ ر.س، وسقف يومي ١٬٠٠٠ ر.س بمدى و٥٠٠ ر.س بالبطاقة الائتمانية. أكثر من ٣ محاولات في ١٠ دقائق تُعلَّق للمراجعة، وكذلك البطاقات الأجنبية التي تشتري أكواد ألعاب. لا دفع عند الاستلام للأكواد أبداً. الطلب المعلّق يُسترد تلقائياً إن لم يُراجع خلال ٣٠ دقيقة.</p></div>
-<div class="card"><h3>المورّدون</h3><p>نتعاقد مع مورّدَين: أساسي واحتياطي. من المرشحين: رصال (سعودي، يوفر API للموزعين)، ولايك كارد وون كارد (قطاع الأعمال)، وموزعو بطاقات المشغّلين مباشرة. معايير الاختيار: تغطية السوق السعودي، والخصم، وجودة الـ API، والحد الأدنى للمحفظة، وسياسة استبدال الكود التالف.</p></div>
+<div class="card"><h3 style="color:#fff">قواعد الأمان من اليوم الأول</h3><p>OTP قبل إظهار أي كود · 3D Secure إلزامي · سقف أول طلب ٢٠٠ ر.س · سقف يومي ١٬٠٠٠ ر.س بمدى و٥٠٠ ر.س بالبطاقة الائتمانية · أكثر من ٣ محاولات في ١٠ دقائق يُعلَّق · البطاقة الأجنبية التي تشتري أكواد ألعاب تُراجع · قوائم حظر للجوال والبطاقة والجهاز وIP · سقوف أشد لآيتونز وقوقل بلاي وستيم ورازر · لا دفع عند الاستلام للأكواد · الطلب المعلّق يُسترد تلقائياً بعد ٣٠ دقيقة.</p></div>
+<div class="card"><h3 style="color:#fff">مخاطر التشغيل وحلولها</h3><p>توقف المورّد: الاحتياطي والمخزون · نفاد المحفظة: تنبيه قبل يومين وإيقاف تلقائي · تكلفة فوق السعر: إيقاف المنتج · كود تالف: استبدال من المورّد · منطقة خاطئة: «متجر السعودية» على كل بطاقة · جوال لا يدعم eSIM: فحص قبل الدفع · سرقة الشحنة: شحن البضائع الثمينة وOTP عند التسليم.</p></div>
 </div>
-</div></section>
-
-<section id="fraud"><div class="wrap">
-<p class="eyebrow">الأمان ومكافحة الاحتيال</p>
-<h2>كود اللعبة يُباع نقداً لحظة ظهوره، لذلك تبدأ هذه القواعد من يوم الإطلاق.</h2>
-<div class="tbl"><table>
-<thead><tr><th>#</th><th>القاعدة</th><th>القيمة الافتراضية</th></tr></thead>
-<tbody>
-<tr><td class="n">R1</td><td>التحقق من الجوال بـ OTP قبل إظهار أي كود</td><td>دائماً</td></tr>
-<tr><td class="n">R2</td><td>البطاقات تمر بـ 3D Secure</td><td>دائماً</td></tr>
-<tr><td class="n">R3</td><td>سقف أول طلب لجوال أو جهاز جديد</td><td>٢٠٠ ر.س من الأكواد</td></tr>
-<tr><td class="n">R4</td><td>سقف يومي لكل جوال</td><td>١٬٠٠٠ ر.س بمدى · ٥٠٠ ر.س بالبطاقة الائتمانية</td></tr>
-<tr><td class="n">R5</td><td>أكثر من ٣ محاولات دفع في ١٠ دقائق، أو أكثر من بطاقتين لنفس الجوال في اليوم</td><td>تعليق للمراجعة</td></tr>
-<tr><td class="n">R6</td><td>بطاقة صادرة من خارج المملكة تشتري أكواد ألعاب أو تطبيقات</td><td>تعليق للمراجعة</td></tr>
-<tr><td class="n">R7</td><td>اختلاف الاسم أو دولة البطاقة أو دولة الاتصال</td><td>نقاط خطر، وتعليق فوق الحد</td></tr>
-<tr><td class="n">R8</td><td>جوال أو بطاقة أو جهاز أو عنوان IP في قائمة الحظر</td><td>رفض</td></tr>
-<tr><td class="n">R9</td><td>المنتجات عالية الخطر (آيتونز، قوقل بلاي، ستيم، رازر)</td><td>سقوف أشد</td></tr>
-<tr><td class="n">R10</td><td>الدفع عند الاستلام</td><td>ممنوع للأكواد</td></tr>
-</tbody></table></div>
-<div class="grid g2">
-<div class="card"><h3>حماية الأكواد</h3><p>الأكواد مشفرة في قاعدة البيانات، ولا تُفك إلا في خدمة الإصدار. الموظف يرى جزءاً من الكود فقط، وكل عرض مسجّل. الكود يُعرض كاملاً مرة واحدة، ومن «أكوادي» بعد OTP جديد. كل دفعة مرفوعة تُفحص من التكرار، ولا يُباع الكود مرتين.</p></div>
-<div class="card"><h3>مخاطر التشغيل</h3><p>توقف المورّد: نلجأ للاحتياطي ومخزون أكثر ٢٠ منتجاً · نفاد المحفظة: تنبيه قبل يومين من النفاد وإيقاف تلقائي · ارتفاع التكلفة فوق السعر: إيقاف المنتج · كود تالف: استبدال من المورّد · منطقة خاطئة: «متجر السعودية» ظاهر على كل بطاقة · جوال لا يدعم eSIM: فحص قبل الدفع · سرقة الشحنة: شحن للبضائع الثمينة وOTP عند التسليم.</p></div>
-</div>
-</div></section>
-
-<section id="suppliers"><div class="wrap">
-<p class="eyebrow">الموردون والربط</p>
-<h2>كل الأنظمة التي يتصل بها باقتك.</h2>
-<div class="grid g3">
-<div class="card"><span class="pill h">المسار الحرج</span><h3 style="margin-top:10px">موردو البطاقات</h3><p>رصال (سعودي، API للموزعين) · لايك كارد وون كارد (قطاع الأعمال) · «سوق الجملة» داخل سلة · موزعو بطاقات المشغّلين · من الخارج: Ding وReloadly وEzpin وPrepaid Forge وRuna، وتغطيتها للسوق السعودي لم يُتحقق منها. نوقّع مع اثنين.</p></div>
-<div class="card"><h3>eSIM السفر</h3><p>مورّدان بنظام العلامة البيضاء B2B، نجرّب الشراء من كليهما قبل التوقيع.</p></div>
-<div class="card"><h3>المشغّلون</h3><p>الموجة الأولى: سلام، وليبارا، وريد بُل موبايل. لدينا بوت يعمل مع خطط ريد بُل وفحص الرصيد والاشتراك.</p></div>
-<div class="card"><h3>المنصة</h3><p>واجهة شركاء سلة وإشعاراتها (تم الدفع، تحديث الطلب). المحرك يُثبَّت تطبيقاً خاصاً على متجرنا، ويمكن نشره لاحقاً لمتاجر البطاقات الأخرى مصدراً إضافياً للدخل.</p></div>
-<div class="card"><h3>الدفع</h3><p>دفع سلة على مسار سلة؛ ميسر للبداية أو هايبرباي على منصتنا. مدى، وApple Pay، وSTC Pay، وVisa وMastercard بـ 3DS، وتابي وتمارا للأجهزة.</p></div>
-<div class="card"><h3>الشحن</h3><p>سمسا، وأرامكس (خدمة البضائع الثمينة)، والبريد السعودي، وناقل، عبر المنصة أو عبر مجمّع مثل طرود أو OTO.</p></div>
-<div class="card"><h3>الرسائل</h3><p>مزوّدا رسائل نصية مسجلان لدى الهيئة، أساسي واحتياطي (مثل يونيفونك وتقنيات). واتساب للأعمال للتسليم والدعم. بريد للإيصالات.</p></div>
-<div class="card"><h3>الهوية والمخاطر</h3><p>نفاذ للشرائح فقط. بصمة الجهاز وسمعة IP. فحص الأرقام الأولى للبطاقة (BIN) لمعرفة إن كانت مدى أو أجنبية.</p></div>
-<div class="card"><h3>المحاسبة</h3><p>فواتير زاتكا من المنصة، وتصدير لنظام المحاسبة: قيود أو دفترة أو Zoho Books، حسب القرار.</p></div>
-</div>
-</div></section>
-
-<section id="features"><div class="wrap">
-<p class="eyebrow">المزايا</p>
-<h2>كل ميزة، ومتى تُبنى.</h2>
-<div class="grid g3">
-<div class="card"><span class="pill g">الإطلاق</span><h3 style="margin-top:10px">المتجر والدفع</h3><p>عربي وإنجليزي · اشحن برقم الجوال · صفحات المشغّلين والألعاب والدول · بحث يفهم الهمزة والتاء المربوطة · صفحة جهاز مع التقسيط · مدى وApple Pay وSTC Pay · دخول بـ OTP · كوبونات.</p></div>
-<div class="card"><span class="pill g">الإطلاق</span><h3 style="margin-top:10px">التسليم والحساب</h3><p>محرك الإصدار والتسليم · eSIM مع فحص التوافق · «أكوادي» تُعرض مجدداً بعد OTP · «أرقامي» للشحن بضغطة · تتبع الأجهزة والضمان · «الكود لم يعمل».</p></div>
-<div class="card"><span class="pill g">الإطلاق</span><h3 style="margin-top:10px">لوحة التشغيل</h3><p>لوحة الطلبات الحية · طابور الاحتيال · مخزون الأكواد · أرصدة المورّدين · ربط المنتجات بالمورّدين مع حد أدنى للهامش · أرقام IMEI للأجهزة · التقارير · صلاحيات الفريق.</p></div>
-<div class="card"><span class="pill s">بعد ٣ أشهر</span><h3 style="margin-top:10px">النمو</h3><p>إهداء كود لرقم آخر مع رسالة · نقاط ولاء بلا قيمة نقدية · إحالة · باقات مجمعة (جوال وكفر وeSIM) · صندوق دعم واتساب · مقارنة الأجهزة · بطاقات محفوظة.</p></div>
-<div class="card"><span class="pill s">بعد اتفاق المشغّل</span><h3 style="margin-top:10px">الشرائح</h3><p>شريحة وeSIM محلية: فحص الأهلية، ثم نفاذ، ثم اختيار الرقم، ثم التفعيل. نتبع فيها مسار البوابة المثبت في دراسة صلة.</p></div>
-<div class="card"><span class="pill">لاحقاً</span><h3 style="margin-top:10px">منصتنا الكاملة</h3><p>متجر وتطبيق Flutter على المحرك نفسه · بوابة للمحلات والموزعين (شراء بالجملة وAPI) · شحن شهري مجدول · الخليج.</p></div>
-</div>
-</div></section>
-
-<section id="screens"><div class="wrap">
-<p class="eyebrow">الشاشات</p>
-<h2>٤٤ شاشة في ثلاثة أسطح، ٣٠ منها جاهزة يوم الإطلاق.</h2>
-<div class="grid g3">
-<div class="card"><h3>واجهة المتجر · ١٨</h3><ul class="scrList" style="columns:1">
-<li><b>الرئيسية</b> مع صندوق «اشحن رقماً»</li><li><b>الشحن برقم الجوال</b></li><li>صفحة المشغّل</li><li>فئات الألعاب والتطبيقات والتسوق</li><li><b>صفحة البطاقة</b>: الفئات والمنطقة وطريقة الاستخدام</li><li>eSIM: اختيار الدولة</li><li><b>eSIM: الباقات وفحص التوافق</b></li><li>قائمة الأجهزة</li><li><b>صفحة الجهاز</b>: الضمان والتقسيط</li><li>البحث</li><li>العروض والقصص</li><li>السلة</li><li><b>الدفع</b></li><li><b>ظهور الكود</b> مع حالة حية</li><li>طلب قيد المراجعة</li><li>تسليم eSIM ودليل التثبيت</li><li>إهداء كود<em>لاحقاً</em></li><li>الصفحات الثابتة والسجل التجاري</li></ul></div>
-<div class="card"><h3>حساب العميل · ١٠</h3><ul class="scrList" style="columns:1">
-<li>الدخول بـ OTP</li><li>الطلبات</li><li>تفاصيل الطلب والفاتورة والإرجاع</li><li><b>أكوادي</b></li><li><b>أرقامي</b></li><li>شرائحي eSIM<em>لاحقاً</em></li><li>النقاط<em>لاحقاً</em></li><li>الإحالة<em>لاحقاً</em></li><li>العناوين والبطاقات والإعدادات</li><li>الدعم على الطلب</li></ul></div>
-<div class="card"><h3>لوحة التشغيل · ١٦</h3><ul class="scrList" style="columns:1">
-<li><b>لوحة اليوم</b></li><li><b>الطلبات الحية</b></li><li>تفاصيل الطلب والسجل</li><li><b>طابور الاحتيال</b></li><li>قوائم الحظر والقواعد</li><li><b>مخزون الأكواد</b></li><li><b>المورّدون</b></li><li>ربط المنتجات والهامش</li><li>كتالوج eSIM</li><li>مخزون الأجهزة وIMEI</li><li>بلاغات الأكواد التالفة</li><li>التقارير</li><li>صندوق الدعم<em>لاحقاً</em></li><li>النقاط والحملات<em>لاحقاً</em></li><li>الفريق والصلاحيات</li><li>الإعدادات</li></ul></div>
-</div>
-<p class="note">في الخيار ٢ تبقى طلبات الأجهزة وبوالص الشحن والفواتير في لوحة سلة، فلا نعيد بناءها.</p>
 </div></section>
 
 <section id="money"><div class="wrap">
-<p class="eyebrow">من أين يأتي الربح</p>
-<h2>الشحن يجلب العميل كل شهر، والربح من الألعاب وeSIM والإكسسوارات.</h2>
-<div class="bars" id="bars"></div>
-<div class="tbl"><table>
-<thead><tr><th>القسم</th><th>الطلبات</th><th>متوسط الطلب</th><th>المبيعات</th><th>الهامش</th><th>الربح الإجمالي</th></tr></thead>
-<tbody>
-<tr><td>شحن الجوال</td><td class="n">6,000</td><td class="n">50</td><td class="n">300,000</td><td class="n">2%</td><td class="n">6,000</td></tr>
-<tr><td>الألعاب والتطبيقات</td><td class="n">2,500</td><td class="n">110</td><td class="n">275,000</td><td class="n">6%</td><td class="n">16,500</td></tr>
-<tr><td>eSIM السفر</td><td class="n">600</td><td class="n">60</td><td class="n">36,000</td><td class="n">50%</td><td class="n">18,000</td></tr>
-<tr><td>الأجهزة</td><td class="n">120</td><td class="n">1,800</td><td class="n">216,000</td><td class="n">7%</td><td class="n">15,120</td></tr>
-<tr><td>الإكسسوارات</td><td class="n">500</td><td class="n">70</td><td class="n">35,000</td><td class="n">35%</td><td class="n">12,250</td></tr>
-<tr class="us"><td>الإجمالي</td><td class="n">9,720</td><td></td><td class="n">862,000</td><td></td><td class="n">67,870</td></tr>
-</tbody></table></div>
-<div class="grid g3">
-<div class="card"><h3>تكاليف تأكل الهامش</h3><p>رسوم الدفع: مدى نحو ١٪ والبطاقات ٢–٢٫٩٪ · الاحتيال: ٠٫٥–٣٪ من مبيعات الأكواد إن لم يُضبط · الرسائل: ٠٫٠٥–٠٫١٥ ر.س للطلب · رسوم المنصة · ضريبة ١٥٪.</p></div>
-<div class="card"><h3>رأس المال العامل</h3><p>أكواد مشتراة مسبقاً تكفي ٣–٥ أيام لأكثر المنتجات طلباً، ومعظم الموردين يطلبون محفظة مدفوعة مقدماً. الأجهزة: ٣٠–٦٠ منتجاً، ٣–١٠ قطع لكل منها، أي قرابة ١٥٠–٤٠٠ ألف ر.س (تقدير).</p></div>
-<div class="card"><h3>رسم خدمة اختياري</h3><p>٠–١ ر.س على طلب الكود، نختبره في المرحلة الأولى، فكثير من المنافسين لا يأخذون رسماً.</p></div>
+<p class="kick">التكلفة</p>
+<h2>ثلاث باقات للبناء، وتكاليف تشغيل شهرية، ورأس مال للمخزون.</h2>
+<p class="lead">سعر البناء محسوب من الساعات بسعر شركة متخصصة (١٧٠–٢١٠ ر.س للساعة)، والتكاليف الأخرى تقديرية تُثبَّت بعروض الأسعار. كل المبالغ بالريال وقبل الضريبة.</p>
+<div class="opts" id="pkgs"></div>
+<h3 style="margin-top:56px">من أين يأتي سعر الباقة الموصى بها</h3>
+<div class="hbar" id="hours"></div>
+<div class="grid g2" style="margin-top:44px">
+<div><h3>تكاليف التأسيس لمرة واحدة</h3><div class="tbl"><table><thead><tr><th>البند</th><th>التكلفة التقريبية</th></tr></thead><tbody id="setup"></tbody></table></div></div>
+<div><h3>تكاليف التشغيل الشهرية</h3><div class="tbl"><table><thead><tr><th>البند</th><th>شهرياً</th></tr></thead><tbody id="monthly"></tbody></table></div></div>
 </div>
-<p class="note">نطاقات هامش الربح الإجمالي تقديرية ولم تُتحقق بعد؛ تُحدَّث بعد وصول عروض أسعار الموردين في المرحلة الأولى. مثال تقريبي لشهر مستهدف: ٩٬٧٠٠ طلب، كما في الجدول (بالريال)، قبل رسوم الدفع والاحتيال والتسويق. تنبيه: رسوم البطاقة الائتمانية (٢–٢٫٩٪) قد تفوق هامش الشحن، لذلك نوجّه مشتري الشحن إلى مدى وSTC Pay.</p>
+<div class="grid g3">
+<div class="card"><h3>رسوم على كل طلب</h3><p>مدى نحو ١٪ · البطاقات الائتمانية ٢–٢٫٩٪ · تابي وتمارا ٤–٧٪ على الأجهزة · الشحن ١٨–٣٥ ر.س للطرد · رسالة نصية ٠٫٠٧–٠٫١٢ ر.س. رسوم البطاقة الائتمانية قد تفوق هامش الشحن، لذلك نوجّه مشتري الشحن إلى مدى وSTC Pay.</p></div>
+<div class="card"><h3>رأس المال العامل</h3><p>أرصدة لدى موردي البطاقات والـ eSIM: ٤٠–٨٠ ألف ر.س · مخزون أجهزة (٣٠–٦٠ منتجاً، ٣–١٠ قطع لكل منها): ١٥٠–٤٠٠ ألف ر.س · تسويق أول ٣ أشهر: ٣٠–٦٠ ألف ر.س.</p></div>
+<div class="card"><h3>شروط الدفع المقترحة</h3><p>٣٠٪ عند التوقيع · ٤٠٪ عند إطلاق متجر سلة · ٣٠٪ عند تسليم المحرك ولوحة التشغيل. بعد الإطلاق: عقد تشغيل وصيانة شهري.</p></div>
+</div>
+<h3 style="margin-top:56px">من أين يأتي الربح</h3>
+<p class="lead" style="margin-top:6px">الشحن يجلب العميل كل شهر، والربح من الألعاب وeSIM والإكسسوارات. هامش الربح الإجمالي لكل قسم:</p>
+<div class="hbar" id="margins"></div>
+<h3 style="margin-top:56px">توقع السنة الأولى (السيناريو الأساسي)</h3>
+<p class="lead" style="margin-top:6px">نمو تدريجي يصل في الشهر الثاني عشر إلى ٩٬٧٠٠ طلب شهرياً. الأعمدة تمثل المبيعات والربح الإجمالي، وصافي الشهر بعد التشغيل والتسويق ورسوم الدفع يظهر تحتها.</p>
+<div class="proj" id="proj" role="img" aria-label="المبيعات والربح الإجمالي لكل شهر من السنة الأولى"></div>
+<div class="projL" id="projL"></div>
+<div class="key"><span style="--c:#FFD0C2">المبيعات</span><span style="--c:var(--hot)">الربح الإجمالي</span></div>
+<div class="big" id="yr"></div>
+<p class="note">توقع توضيحي مبني على افتراضات الهامش في ملف المشروع (docs/04)، وليس وعداً. يُعاد حسابه بعد وصول أسعار الموردين وبعد أول شهرين من البيع.</p>
+</div></section>
+
+<section id="golive" class="zone"><div class="wrap">
+<p class="kick">التشغيل والربط</p>
+<h2>كل ما يلزم ليعمل الموقع على نطاقه، ويستقبل الدفع، ويشحن للعميل.</h2>
+<p class="lead">هكذا تتصل الأجزاء ببعضها يوم الإطلاق:</p>
+<div class="wire" id="wire"></div>
+<h3 style="margin-top:56px">قائمة الإطلاق خطوة بخطوة</h3>
+<p class="lead" style="margin-top:6px">كل مجموعة تذكر المسؤول والمدة والمستندات المطلوبة. بعض الخطوات تعتمد على غيرها، لذلك يبدأ الكيان القانوني فوراً.</p>
+<div class="chk" id="chk"></div>
 </div></section>
 
 <section id="market"><div class="wrap">
-<p class="eyebrow">المنافسون</p>
+<p class="kick">المنافسون</p>
 <h2>أربع ساحات منافسة، ولكل واحدة طريقة مختلفة للتفوق فيها.</h2>
-<div class="grid g2">
-<div class="card"><h3>متاجر البطاقات</h3><p>لايك كارد (مقرها الإمارات، والسعودية أكبر أسواقها)، وون كارد (الرياض)، وبطاقاتي، ودليل ستور، وآي كارد، ورصيد، وكارد نت، وRecharge.com، ومئات متاجر سلة وزد. <b style="color:var(--ink)">نتفوق بـ</b>: السرعة المضمونة، وكود يعمل، ودعم حقيقي، والنقاط، ومكان واحد للأقسام الأربعة.</p></div>
-<div class="card"><h3>تطبيقات الاتصالات</h3><p>تطبيقات المشغّلين تشحن رقمك مجاناً. تايقو يملك سوق بيع الخطوط. <b style="color:var(--ink)">لا نواجههم مباشرة</b>: نتميز بالشحن لأي مشغّل ولأي رقم، وبالإهداء، وبالنقاط.</p></div>
-<div class="card"><h3>متاجر الأجهزة</h3><p>جرير، وإكسترا، ونون، وأمازون. <b style="color:var(--ink)">لا ننافس على السعر</b>: نبيع تشكيلة مختارة ومجمعة مع خط أو eSIM أو نقاط، ونركز على الراوترات والماي فاي.</p></div>
-<div class="card"><h3>eSIM السفر</h3><p>Airalo وHolafly وNomad وباقات التجوال لدى المشغّلين. <b style="color:var(--ink)">نتميز بـ</b>: شرح التثبيت بالعربي، والدفع بمدى، وعرض eSIM على العميل بعد عملية الشحن.</p></div>
-</div>
-<p class="note">المصادر: CB Insights وAhrefs (أبريل ٢٠٢٥) ومتاجر التطبيقات. لم نشترِ من أي منافس بعد؛ تجربة الشراء من أكبر ٨ منافسين جزء من المرحلة الأولى.</p>
-</div></section>
-
-<section id="rules"><div class="wrap">
-<p class="eyebrow">الأنظمة</p>
-<h2>البطاقات والأجهزة يمكن البدء بها الآن، أما الشرائح فتحتاج المشغّل.</h2>
-<div class="grid g2">
-<div class="card"><span class="pill w">هيئة الاتصالات</span><h3 style="margin-top:10px">الشرائح</h3><p>بيع الشرائح محصور في مقدم الخدمة، والهيئة تحدد ما يجوز بيعه عبر الوكلاء والموزعين. لذلك نبيعها وكيلاً معتمداً لمشغّل، ويتم التفعيل عبر نفاذ أو أبشر. eSIM السفر للاستخدام خارج المملكة لا يمر بتسجيل الشرائح السعودي.</p></div>
-<div class="card"><span class="pill s">هيئة المواصفات</span><h3 style="margin-top:10px">الأجهزة</h3><p>منذ ١٦ فبراير ٢٠٢٥ انتقلت شهادة مطابقة الأجهزة اللاسلكية إلى هيئة المواصفات (SASO 3114)، وهي مسؤولية المستورد. لذلك نشتري من موزعين سعوديين بفواتير، ولا نستورد بأنفسنا في البداية.</p></div>
-<div class="card"><span class="pill">زاتكا والتجارة</span><h3 style="margin-top:10px">الشركة والضريبة</h3><p>سجل تجاري بنشاط التجارة الإلكترونية، وتسجيل في المركز السعودي للأعمال، وضريبة ١٥٪، وفوترة إلكترونية (المرحلة الثانية). معاملة ضريبة القسائم تُحسم مع المحاسب.</p></div>
-<div class="card"><span class="pill">ساما وحماية البيانات</span><h3 style="margin-top:10px">المال والبيانات</h3><p>الدفع عبر بوابة مرخصة. لا محفظة تحفظ أموال العملاء، فالنقاط خصم وليست نقداً. نلتزم بنظام حماية البيانات الشخصية في الأرقام والهويات والعناوين.</p></div>
-</div>
+<div class="grid g2" id="comp"></div>
+<p class="note">المصادر: CB Insights وAhrefs (أبريل ٢٠٢٥) ومتاجر التطبيقات. لم نشترِ من أي منافس بعد، وتجربة الشراء من أكبر ٨ منافسين جزء من المرحلة الأولى.</p>
+<h3 style="margin-top:56px">الأنظمة</h3>
+<div class="grid g4" id="rules"></div>
 <p class="note">ما سبق ليس رأياً قانونياً، ويُراجع مع محامٍ ومحاسب سعوديين في المرحلة الأولى.</p>
 </div></section>
 
-<section id="plan"><div class="wrap">
-<p class="eyebrow">الخطة</p>
+<section id="plan" class="zone"><div class="wrap">
+<p class="kick">الخطة</p>
 <h2>طلبات حقيقية في الشهر الأول، وبعدها يُبنى المحرك.</h2>
-<div class="road">
-<div class="ph"><div class="w">أسبوع ١–٢</div><div class="card"><h3>التحقق، دون كتابة كود</h3><p>تجربة الشراء من ٨ منافسين، و٣ عروض من موردي البطاقات مع وثائق الـ API، ومورّدا eSIM، وموزعا أجهزة، وفحص العلامة التجارية والحسابات، وجلسة مع محامٍ ومحاسب.</p></div></div>
-<div class="ph"><div class="w">أسبوع ٢–٤</div><div class="card"><h3>متجر باقتك على سلة</h3><p>القالب، والأجهزة، والإكسسوارات، وأكثر ٣٠ كوداً مبيعاً بمخزون يدوي، وeSIM بإرسال يدوي، والدفع والشحن والفواتير. الهدف: أول ١٠٠ طلب.</p></div></div>
-<div class="ph"><div class="w">أسبوع ٣–١٠</div><div class="card"><h3>محرك التسليم</h3><p>الإصدار من API المورّد مع الاحتياطي، وقواعد الأمان وطابور المراجعة، وخزنة الأكواد، والتسليم بالرسائل والواتساب، والاسترداد التلقائي، وeSIM عبر API، ولوحة التشغيل. الهدف: وعد الثواني العشر في ٩٥٪ من الطلبات.</p></div></div>
-<div class="ph"><div class="w">أسبوع ١٠–١٦</div><div class="card"><h3>النمو</h3><p>الشحن برقم الجوال، والإهداء، والنقاط، والإحالة، وصندوق الدعم، والباقات المجمعة، وبدء التفاوض مع المشغّلين.</p></div></div>
-<div class="ph"><div class="w">أسبوع ١٦–٢٨</div><div class="card"><h3>منصتنا وتطبيقنا</h3><p>تبدأ عند تحقق أحد ثلاثة شروط: نحو ٣٠٠ طلب كود يومياً، أو اتفاق موقّع مع مشغّل للشرائح، أو بدء العمل مع الموزعين.</p></div></div>
-</div>
+<div class="road" id="road"></div>
 </div></section>
 
 <section id="next"><div class="wrap">
-<p class="eyebrow">الخطوة التالية</p>
-<h2>خمسة قرارات نحتاجها لنبدأ.</h2>
-<div class="grid g3">
-<div class="card"><span class="pill g">تم</span><h3 style="margin-top:10px">الاسم: باقتك</h3><p>النطاقان baqatak.com وbaqatak.sa كانا متاحين في ٢٠ ديسمبر ٢٠٢٦. بقي فحص العلامة لدى الهيئة السعودية للملكية الفكرية، وفحص حسابات التواصل، لأن «باقة» تعني الورد أيضاً. الاسم البديل إن لزم: «باقتك موبايل».</p></div>
-<div class="card"><span class="pill w">قرار</span><h3 style="margin-top:10px">المنصة</h3><p>سلة فقط، أو سلة مع محركنا (ننصح به)، أو منصتنا من البداية.</p></div>
-<div class="card"><span class="pill w">قرار</span><h3 style="margin-top:10px">الميزانية</h3><p>ميزانية البناء، ورأس المال العامل لمخزون الأجهزة ولأرصدة المورّدين.</p></div>
-<div class="card"><span class="pill w">قرار</span><h3 style="margin-top:10px">السجل والضريبة</h3><p>هل يوجد سجل تجاري ورقم ضريبي وحساب بنكي للشركة؟ البوابة وتابي وتمارا والموردون يطلبونها.</p></div>
-<div class="card"><span class="pill w">قرار</span><h3 style="margin-top:10px">العلاقة مع صلة</h3><p>هل يكون باقتك المرحلة الأولى لمشروع صلة ويشاركه العمل مع المشغّلين، أم علامة مستقلة؟</p></div>
-<div class="card"><span class="pill">معلومة</span><h3 style="margin-top:10px">موردون تعرفونهم</h3><p>أي موزع بطاقات أو أجهزة تتعاملون معه اليوم يختصر علينا المرحلة الأولى.</p></div>
-</div>
-</div></section>
-
-<section id="names"><div class="wrap">
-<p class="eyebrow">الأسماء</p>
-<h2>ثلاثون اسماً عُرضت، واختير «باقتك».</h2>
-<p class="lead">لماذا باقتك: يخاطب العميل مباشرة، وكلمة «باقة» يعرفها الجميع في الاتصالات، والنطاقات كانت متاحة. المخاطر: «باقة» تعني الورد أيضاً، والكلمة وصفية فقد لا تُحمى العلامة إلا كشعار، والكتابة اللاتينية تختلف، وbaqatk.com محجوز منذ ٢٠٢٢. لذلك نسجّل baqatak.com وbaqatak.sa وbagatak.com معاً.</p>
+<p class="kick">القرارات المطلوبة</p>
+<h2>ما نحتاجه منكم لنبدأ الأسبوع القادم.</h2>
+<div class="tbl w"><table><thead><tr><th>#</th><th>السؤال</th><th>يوقف</th><th>من يجيب</th></tr></thead><tbody id="qs"></tbody></table></div>
+<h3 style="margin-top:48px">الأسماء التي عُرضت</h3>
+<p class="lead" style="margin-top:6px">اختير «باقتك» من ثلاثين اسماً. المخاطر: «باقة» تعني الورد أيضاً، والكلمة وصفية فقد لا تُحمى إلا كشعار، وbaqatk.com محجوز منذ ٢٠٢٢. لذلك نسجّل baqatak.com وbaqatak.sa وbagatak.com معاً. الاسم البديل إن لزم: «باقتك موبايل».</p>
 <div class="names" id="allNames"></div>
-<p class="note">الأسماء المستبعدة لأنها مأخوذة: رصيد، بطاقاتي، ون كارد، لايك كارد، سوا، فوري، هلا، صِلة. وأسماء عليها تنبيه: ومضة، برق، أثير، شاحن، جيب.</p>
 </div></section>
 
-<section id="questions"><div class="wrap">
-<p class="eyebrow">الأسئلة المفتوحة</p>
-<h2>ما زال ينتظر جواباً.</h2>
-<div class="tbl"><table>
-<thead><tr><th>#</th><th>السؤال</th><th>يوقف</th><th>من يجيب</th></tr></thead>
-<tbody id="qs"></tbody></table></div>
-<p class="note">ما تبقى من المشروع سيُبنى بعد موافقة المالك على المقترح واختيار المنصة.</p>
-</div></section>
-
-<footer><div class="wrap">مقترح باقتك · مسودة v0.1 · ٢٠ ديسمبر ٢٠٢٦ · كل الأرقام غير المذكور مصدرها تقديرية وتُراجع في المرحلة الأولى.</div></footer>
+<footer><div class="wrap">مقترح باقتك · v0.2 · ٢٠ ديسمبر ٢٠٢٦ · الأرقام غير المذكور مصدرها تقديرية وتُراجع في المرحلة الأولى. الشعارات ملك أصحابها، ووُضعت للتعريف بالخدمات فقط.</div></footer>
 </div>
 
 <script>
 {
-const OPS=[[/^05[035]/,'stc','#4F008C'],[/^05[46]/,'موبايلي','#00A3E0'],[/^05[89]/,'زين','#111'],[/^057/,'فيرجن / ليبارا / سلام','#E10A0A']];
-const CARDS={'stc':[[25,'سوا'],[50,'سوا'],[100,'سوا']],'موبايلي':[[20,'رصيد'],[50,'رصيد'],[100,'رصيد']],'زين':[[25,'رصيد'],[50,'رصيد'],[100,'رصيد']],'فيرجن / ليبارا / سلام':[[25,'رصيد'],[50,'رصيد'],[100,'رصيد']]};
+const A='/projects/baqatak/assets/';
+const LOC={stc:'stc.webp',mobily:'mobily.webp',zain:'zain.webp',salam:'salam.png',virgin:'virgin.png',lebara:'lebara.png',redbull:'redbull.svg',yaqoot:'yaqoot.svg',jawwy:'jawwy.svg',tygo:'tygo.svg',salla:'salla.svg',mada:'mada.png',applepay:'applepay.png',tabby:'tabby.png',tamara:'tamara.png',whatsapp:'whatsapp.svg'};
+const SI=new Set(['shopify','playstation','steam','nintendo','pubg','roblox','netflix','amazon','googleplay','appstore','visa','mastercard','apple','samsung','xiaomi','huawei','honor','razer','epicgames','spotify','snapchat','tiktok','instagram','googleanalytics','meta','digitalocean','cloudflare','dhl','flutter','google','gmail','zoho','sentry']);
+const NM={stc:'stc',mobily:'موبايلي',zain:'زين',salam:'سلام',virgin:'فيرجن',lebara:'ليبارا',redbull:'ريد بُل',yaqoot:'ياقوت',jawwy:'جوّي',tygo:'تايقو',salla:'سلة',mada:'مدى',applepay:'Apple Pay',tabby:'تابي',tamara:'تمارا',whatsapp:'واتساب',zid:'زد Zid',stcpay:'stc pay',smsa:'SMSA',aramex:'Aramex',spl:'سبل SPL',naqel:'ناقل',moyasar:'Moyasar',hyperpay:'HyperPay',tap:'Tap',sallapay:'دفع سلة',resal:'رصال Resal',likecard:'LikeCard',onecard:'OneCard',bitaqaty:'بطاقاتي',rasseed:'رصيد',recharge:'Recharge.com',unifonic:'Unifonic',taqnyat:'تقنيات',nafath:'نفاذ',absher:'أبشر',zatca:'زاتكا',jarir:'جرير',extra:'إكسترا',noon:'noon',xbox:'Xbox',shahid:'شاهد',torod:'طرود',oto:'OTO',airalo:'Airalo',holafly:'Holafly',nomad:'Nomad',ding:'Ding',reloadly:'Reloadly',ezpin:'Ezpin',saip:'الملكية الفكرية',sbc:'المركز السعودي للأعمال',mc:'وزارة التجارة',qoyod:'قيود',daftra:'دفترة',namecheap:'مسجل نطاقات',saudinic:'SaudiNIC .sa',stccloud:'stc cloud',esimvendor:'مورّد eSIM',distributor:'موزع معتمد',
+  shopify:'Shopify',playstation:'PlayStation',steam:'Steam',nintendo:'Nintendo',pubg:'PUBG',roblox:'Roblox',netflix:'Netflix',amazon:'Amazon',googleplay:'Google Play',appstore:'App Store',visa:'Visa',mastercard:'Mastercard',apple:'Apple',samsung:'Samsung',xiaomi:'Xiaomi',huawei:'Huawei',honor:'Honor',razer:'Razer',epicgames:'Epic Games',spotify:'Spotify',snapchat:'Snapchat',tiktok:'TikTok',instagram:'Instagram',googleanalytics:'Google Analytics',meta:'Meta',digitalocean:'DigitalOcean',cloudflare:'Cloudflare',dhl:'DHL',flutter:'Flutter',google:'Google',gmail:'Gmail',zoho:'Zoho',sentry:'Sentry'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FB="this.replaceWith(Object.assign(document.createElement('span'),{className:'wm',textContent:this.alt,style:'--h:'+this.dataset.h}))";
+function L(k,h){h=h||'26px';const n=esc(NM[k]||k);
+  if(LOC[k])return `<img class="lg" src="${A+LOC[k]}" alt="${n}" title="${n}" style="height:${h}" loading="lazy">`;
+  if(SI.has(k))return `<img class="lg" src="https://cdn.simpleicons.org/${k}" alt="${n}" title="${n}" data-h="${h}" style="height:${h}" loading="lazy" onerror="${FB}">`;
+  return `<span class="wm" style="--h:${h}">${n}</span>`}
+const R=v=>`<span class="sar"><img src="${A}riyal.webp" alt="ر.س">${v}</span>`;
 const $=i=>document.getElementById(i);
-let op=null,sel=null,timers=[];
-function detect(){
-  const v=$('num').value.replace(/\D/g,'');
-  op=OPS.find(o=>o[0].test(v))||null;
-  $('op').innerHTML=op?`المشغّل: <b style="background:${op[2]}">${op[1]}</b>`:(v.length>2?'اختر المشغّل: الرقم لا يبدأ ببادئة معروفة':'');
-  const list=op?CARDS[op[1]]:[];
-  if(sel!==null&&sel>=list.length)sel=null;
-  if(sel===null&&list.length)sel=1;
-  $('chips').innerHTML=list.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sel}"><b>${c[0]} ر.س</b><small>${c[1]}</small></button>`).join('');
-  $('pay').disabled=!(op&&v.length===10&&sel!==null);
-  $('pay').textContent=op&&sel!==null?`ادفع ${list[sel][0]} ر.س بمدى`:'ادفع بمدى';
-}
-function reset(){timers.forEach(clearTimeout);timers=[];$('steps').hidden=true;$('code').hidden=true;[...$('steps').children].forEach(d=>d.classList.remove('on'))}
-$('num').addEventListener('input',()=>{reset();detect()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;reset();detect()});
-$('pay').addEventListener('click',()=>{
-  reset();$('steps').hidden=false;const st=[...$('steps').children];const t0=performance.now();
-  const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?[0,0,0,0]:[400,1300,2600,3400];
-  st.forEach((d,i)=>timers.push(setTimeout(()=>{d.classList.add('on');
-    if(i===st.length-1){const r=()=>Math.random().toString().slice(2,6);$('cv').textContent=`${r()} ${r()} ${r()} ${r()}`;
-      $('ct').textContent=`وصل خلال ${((performance.now()-t0)/1000).toFixed(1)} ثانية · مثال فقط`;$('code').hidden=false}},ms[i])));
-});
-detect();
-const B=[['شحن الجوال',1,4],['باقات البيانات',2,5],['بطاقات الشحن العامة',2,6],['الألعاب والتطبيقات',3,10],['الجوالات',4,12],['الراوترات',10,20],['الإكسسوارات',25,50],['eSIM السفر',35,70]];
-const NM=['باقتك','شحنة','رنّة','عبّي','بثواني','لمحة','فوراً','نقرة','ومضة','برق','طيف','موجة','نبض','إشارة','صدى','أثير','كرتي','كود','رمز','مفتاح','قسيمة','خطّي','وصل','جسر','رابط','جوالي','شاحن','زوّدني','شحنلي','جيب'];
-$('allNames').innerHTML=NM.map((n,i)=>`<span${i?'':' class="c"'}>${n}</span>`).join('');
-const Q=[['Q-001','فحص علامة «باقتك» وحسابات التواصل، وشراء النطاقات','الشعار ومتجر سلة','المالك ونحن'],['Q-002','هل المشروع لنفس مالك صلة؟ وهل يكون مرحلته الأولى؟','النطاق والميزانية','المالك'],['Q-003','المنصة: سلة فقط، أو سلة مع محركنا، أو منصتنا','كل العمل التقني','المالك'],['Q-004','ميزانية البناء ورأس المال لمخزون الأجهزة وأرصدة الموردين','حجم الكتالوج','المالك'],['Q-005','السجل التجاري والرقم الضريبي والحساب البنكي','البوابة وتابي وتمارا والموردون','المالك'],['Q-006','موزعو البطاقات الذين يعرفهم المالك','قائمة المرحلة الأولى','المالك'],['Q-007','إذن إعادة بيع القسائم، ومسار الوكيل أو الموزع للشرائح','قسم الشرائح','محامٍ'],['Q-008','موزعو الأجهزة، وهل يوجد استيراد مباشر','قسم الأجهزة','المالك'],['Q-009','متجر أو كشك فعلي، أم أونلاين فقط؟','نقاط البيع ونموذج الوكيل','المالك'],['Q-010','معاملة ضريبة القسائم وفواتير الأكواد','التسعير والفواتير','محاسب'],['Q-011','محفظة الموزعين: النموذج والشكل القانوني','المرحلة الأخيرة','محامٍ'],['Q-012','نظام المحاسبة','التقارير المالية','المالك'],['Q-013','ساعات الدعم والفريق','صياغة الوعد','المالك'],['Q-014','المدن التي يصلها توصيل الأجهزة في نفس اليوم','إعداد الشحن','المالك']];
+/* icons */
+const ICP={bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/>',apps:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',plug:'<path d="M9 2v6M15 2v6M7 8h10v4a5 5 0 0 1-10 0zM12 17v5"/>',home:'<path d="M3 11 12 3l9 8M5 10v10h14V10"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6.2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',back:'<path d="m9 6 6 6-6 6"/>',gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8s4.5-3 4.5-4S12 8 12 8"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',sim:'<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><rect x="8" y="11" width="8" height="7" rx="1"/>',bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',truck:'<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',chat:'<path d="M4 5h16v11H8l-4 4z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',router:'<rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 13 5 5M17 13l2-8M7 17h.01M11 17h.01"/>',qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>'};
+const I=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICP[k]||''}</svg>`;
+const BOLT='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
+
+/* ===== phone chrome ===== */
+const head=(t,o={})=>o.logo?`<div class="ah"><span class="lgo"><i>${BOLT}</i>باقتك</span><span class="row" style="gap:6px"><span class="ic">${I('bell')}</span><span class="ic">${I('cart')}</span></span></div>`:`<div class="ah"><span class="ic">${I('back')}</span><b>${t}</b><span class="ic">${I(o.right||'cart')}</span></div>`;
+const TB=a=>`<div class="tbar">${[['home','الرئيسية'],['grid','الأقسام'],['bolt','اشحن'],['cart','السلة'],['user','حسابي']].map(([k,t],i)=>`<span class="${i===a?'on':''}">${I(k)}${t}</span>`).join('')}</div>`;
+const PH=(inner,tb)=>`<div class="ph"><div class="ps"><div class="sb"><span>9:41</span><i>▪▪▪ ◔</i></div>${inner}${tb===undefined?'':TB(tb)}</div></div>`;
+const OPS=`<div class="ops">${['stc','mobily','zain','salam','virgin'].map(k=>`<span>${L(k,'20px')}</span>`).join('')}</div>`;
+const GC=(k,bg,t,p)=>`<div class="gc"><div class="art" style="background:${bg}">${L(k,'26px')}</div><div><b>${t}</b>${R(p)}</div></div>`;
+const PHONE=(w,h,c)=>`<svg viewBox="0 0 60 110" width="${w}" height="${h}" aria-hidden="true"><rect x="3" y="2" width="54" height="106" rx="11" fill="${c}"/><rect x="7" y="7" width="46" height="96" rx="8" fill="#0D1018"/><rect x="24" y="10" width="12" height="3.5" rx="1.7" fill="#222"/><circle cx="18" cy="30" r="9" fill="#2A3350" opacity=".7"/><path d="M7 70c14-10 30-12 46-4v29a8 8 0 0 1-8 8H15a8 8 0 0 1-8-8z" fill="#FF5A36" opacity=".55"/></svg>`;
+const CAT=[['bolt','شحن جوال','#FF5A36'],['game','ألعاب','#6D28D9'],['apps','متاجر التطبيقات','#0E8FB0'],['globe','eSIM سفر','#0F766E'],['phone','جوالات','#12151F'],['plug','إكسسوارات','#C2410C']];
+
+const S={
+S1:['الرئيسية','صندوق «اشحن رقماً» أولاً، ثم الأقسام والعروض والأكثر مبيعاً.',()=>PH(head('',{logo:1})+`<div class="body">
+<div class="srch">${I('search')} ابحث: سوا، ببجي، آيفون…</div>
+<div class="box hot"><div class="row"><b style="font:800 14px Alexandria">اشحن أي رقم</b><span class="pill h">خلال ثوانٍ</span></div><div class="inp" style="margin-top:8px">05X XXX XXXX</div><div style="margin-top:8px">${OPS}</div></div>
+<div class="tiles">${CAT.map(c=>`<div class="tl"><span class="ti" style="background:${c[2]}">${I(c[0])}</span>${c[1]}</div>`).join('')}</div>
+<div class="ban"><div><b>خصم ٥٪ على أول بطاقة ألعاب</b>بكود BAQ5</div>${L('playstation','24px').replace('class="lg"','class="lg" style="filter:brightness(0) invert(1);height:24px"')}</div>
+<div class="sh">الأكثر مبيعاً <a>الكل</a></div>
+<div class="hs">${GC('playstation','#0B3B8F','بلايستيشن ١٠٠',100)}${GC('pubg','#C97A00','ببجي ٦٦٠ شدّة',37)}${GC('appstore','#0E8FB0','آيتونز ٥٠',50)}</div>
+</div>`,0)],
+S2:['الشحن برقم الجوال','يكتب الرقم فيظهر المشغّل وبطاقاته وباقاته، ثم يدفع.',()=>PH(head('اشحن رقماً')+`<div class="body">
+<span style="color:var(--faint)">رقم الجوال</span><div class="inp on">055 123 4567</div>
+<div class="row"><span>المشغّل</span><span class="row" style="gap:6px">${L('stc','18px')}<span class="pill g">تم التعرف</span></span></div>
+<div class="seg"><span class="on">رصيد</span><span>باقات بيانات</span><span>سوا</span></div>
+<div class="chips">${[[25,'رصيد'],[50,'رصيد'],[100,'رصيد'],[65,'سوا لايك'],[75,'لايك بلس'],[160,'سوا بوست']].map((c,i)=>`<div class="chip${i===1?' on':''}">${R(c[0])}<small>${c[1]}</small></div>`).join('')}</div>
+<div class="box"><div class="row"><span>القيمة</span>${R(50)}</div><div class="row"><span>رسوم الخدمة</span><span class="pill g">مجاناً</span></div><div class="row"><span>التسليم</span><span>كود بالرسالة وواتساب</span></div></div>
+<div class="row" style="gap:6px;justify-content:center">${L('mada','20px')}${L('applepay','20px')}${L('stcpay','20px')}</div>
+<div class="cta2">ادفع ${R(50)}</div>
+<div class="demo">الرقم المنقول بين الشركات: يختار العميل المشغّل بنفسه</div></div>`)],
+S3:['صفحة المشغّل','كل بطاقات وباقات المشغّل، وطريقة الشحن.',()=>PH(head('موبايلي')+`<div class="body">
+<div class="box" style="display:flex;align-items:center;gap:10px">${L('mobily','44px')}<div><b style="font-size:14px">بطاقات موبايلي</b><br><span style="color:var(--faint)">رصيد وباقات بيانات · تسليم فوري</span></div></div>
+<div class="seg"><span class="on">رصيد</span><span>بيانات</span><span>فاتورة</span></div>
+${[['رصيد ٢٠',20],['رصيد ٥٠',50],['رصيد ١٠٠',100],['بيانات ٢٠ جيجا · شهر',115],['بيانات لا محدودة · أسبوع',65]].map(r=>`<div class="li"><span class="ic">${I('sim')}</span><div class="gr"><b>${r[0]}</b><span>شامل الضريبة · كود فوري</span></div>${R(r[1])}</div>`).join('')}
+<div class="box" style="background:var(--zone);border:0"><b>كيف تشحن؟</b><br>اطلب <span class="n">*1400*الكود#</span> أو من تطبيق موبايلي</div></div>`,2)],
+S4:['قسم الألعاب','علامات الألعاب، والتصفية بالمنطقة والسعر.',()=>PH(head('بطاقات الألعاب',{right:'search'})+`<div class="body">
+<div class="row" style="gap:6px;justify-content:flex-start"><span class="pill h">الكل</span><span class="pill">متجر السعودية</span><span class="pill">أقل من ١٠٠</span><span class="pill">شدّات</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${[['playstation','#0B3B8F','PlayStation'],['steam','#1B2838','Steam'],['nintendo','#E60012','Nintendo'],['roblox','#111','Roblox'],['pubg','#C97A00','PUBG Mobile'],['razer','#0A7A2F','Razer Gold'],['epicgames','#2A2A2A','Epic Games'],['xbox','#107C10','Xbox']].map(g=>`<div style="border-radius:13px;background:${g[1]};color:#fff;padding:12px 10px;display:flex;flex-direction:column;gap:8px;min-height:74px">${g[0]==='xbox'?'<b style="font:800 15px Alexandria">XBOX</b>':L(g[0],'22px').replace('class="lg"','class="lg" style="filter:brightness(0) invert(1);height:22px;align-self:flex-start"')}<span style="font-size:11px;opacity:.85">${g[2]} · من ${R(10)}</span></div>`).join('')}</div>
+</div>`,1)],
+S5:['صفحة البطاقة','الفئات، ومنطقة المتجر، والتسليم الفوري، وطريقة الاستخدام.',()=>PH(head('بطاقة بلايستيشن')+`<div class="body">
+<div class="card3d" style="background:linear-gradient(135deg,#0B3B8F,#1C6BE0)">${L('playstation','28px')}<div class="row" style="position:relative;z-index:1"><b style="font:800 18px Alexandria">PSN Card</b><span class="pill" style="background:rgba(255,255,255,.2);color:#fff">متجر السعودية</span></div></div>
+<div class="row"><b style="font:800 15px Alexandria">بطاقة بلايستيشن ستور</b><span class="pill g">متوفر</span></div>
+<div class="chips">${[20,50,100,200,300,400].map((v,i)=>`<div class="chip${i===2?' on':''}">${R(v)}</div>`).join('')}</div>
+<div class="box"><div class="step"><i>✓</i>تسليم فوري خلال ثوانٍ</div><div class="step"><i>✓</i>للحسابات السعودية فقط</div><div class="step"><i>✓</i>يصلك بالرسالة وواتساب والبريد</div></div>
+<div class="row"><span style="color:var(--faint)">السعر شامل الضريبة</span><b style="font:800 18px Alexandria">${R(100)}</b></div>
+<div class="demo">الكود لا يُسترجع بعد ظهوره، ونستبدله إن لم يعمل</div>
+<div class="cta2">اشترِ الآن</div></div>`)],
+S6:['eSIM: اختيار الدولة','بحث، وأشهر الوجهات، والباقات الإقليمية.',()=>PH(head('eSIM للسفر',{right:'search'})+`<div class="body">
+<div class="srch">${I('search')} إلى أين ستسافر؟</div>
+<div class="seg"><span class="on">دول</span><span>مناطق</span><span>عالمي</span></div>
+${[['الإمارات','AE',19],['مصر','EG',24],['تركيا','TR',29],['بريطانيا','GB',35],['جورجيا','GE',27],['المغرب','MA',31],['أوروبا (٣٩ دولة)','EU',59]].map(c=>`<div class="li"><span class="ic" style="font:700 10px Alexandria;direction:ltr">${c[1]}</span><div class="gr"><b>${c[0]}</b><span>بيانات فقط · يعمل فور الوصول</span></div><span style="font-size:10.5px;color:var(--faint)">من</span>${R(c[2])}</div>`).join('')}
+</div>`,1)],
+S7:['eSIM: الباقات وفحص التوافق','نتأكد أن الجوال يدعم eSIM قبل الدفع.',()=>PH(head('eSIM تركيا')+`<div class="body">
+<div class="box" style="background:var(--okz);border-color:#BFE8CF"><div class="row"><b>جوالك يدعم eSIM</b><span class="ic" style="background:#fff;color:var(--ok)">${I('shield')}</span></div><span style="color:var(--soft)">iPhone 15 · غير مقفل على شبكة</span></div>
+${[['٣ جيجا · ٧ أيام',29,0],['١٠ جيجا · ١٥ يوماً',59,1],['٢٠ جيجا · ٣٠ يوماً',89,0],['لا محدود · ٧ أيام',109,0]].map(p=>`<div class="li" style="${p[2]?'border:1.5px solid var(--hot);border-radius:12px;padding:8px;background:var(--hotz)':''}"><span class="ic">${I('globe')}</span><div class="gr"><b>${p[0]}</b><span>شبكات: Turkcell، Vodafone</span></div>${R(p[1])}</div>`).join('')}
+<div class="box" style="background:var(--warnz);border:0;color:var(--warn)">بيانات فقط، بلا رقم ولا رسائل. يبقى رقمك السعودي للاتصال وOTP.</div>
+<div class="cta2">اشترِ ${R(59)}</div></div>`)],
+S8:['قائمة الأجهزة','تصفية بالعلامة والسعر والسعة و5G، والتقسيط.',()=>PH(head('الجوالات',{right:'search'})+`<div class="body">
+<div class="row" style="gap:8px;justify-content:flex-start">${['apple','samsung','xiaomi','honor','huawei'].map(k=>`<span style="border:1px solid var(--line);border-radius:10px;padding:5px 8px;display:grid;place-items:center">${L(k,'15px')}</span>`).join('')}</div>
+<div class="row" style="gap:6px;justify-content:flex-start"><span class="pill h">الأكثر مبيعاً</span><span class="pill">5G</span><span class="pill">٢٥٦ جيجا</span><span class="pill">أقل من ٢٠٠٠</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[['iPhone 16 · 128GB',3699,'#E7E2D8'],['Galaxy S25 · 256GB',3499,'#C9D3E6'],['Redmi Note 14',899,'#D7E6DC'],['Honor 400',1599,'#E6D6E8']].map(d=>`<div style="border:1px solid var(--line);border-radius:13px;padding:8px"><div class="phn" style="height:96px">${PHONE(40,74,d[2])}</div><b style="display:block;font-size:11.5px;margin-top:5px">${d[0]}</b>${R(d[1].toLocaleString('en'))}<div style="font-size:10px;color:var(--faint)">أو ٤ دفعات مع ${L('tabby','11px')}</div></div>`).join('')}</div>
+</div>`,1)],
+S9:['صفحة الجهاز','الألوان والسعات، والضمان، والتقسيط، وموعد التوصيل.',()=>PH(head('iPhone 16')+`<div class="body">
+<div class="phn" style="height:150px">${PHONE(70,128,'#E7E2D8')}</div>
+<div class="row"><b style="font:800 15px Alexandria">iPhone 16 · 128GB</b><span class="pill g">ضمان سنتين</span></div>
+<div class="row" style="justify-content:flex-start;gap:8px">${['#E7E2D8','#1F2430','#C9D3E6','#F3C6D3'].map((c,i)=>`<span style="width:22px;height:22px;border-radius:50%;background:${c};box-shadow:0 0 0 ${i?1:2}px ${i?'#D9DCE5':'#FF5A36'}"></span>`).join('')}</div>
+<div class="chips">${['128GB','256GB','512GB'].map((c,i)=>`<div class="chip${i?'':' on'}">${c}</div>`).join('')}</div>
+<div class="box"><div class="row"><span>قسّمها على ٤ دفعات</span><span class="row" style="gap:6px">${L('tabby','16px')}${L('tamara','18px')}</span></div><span style="color:var(--faint)">${R(925)} شهرياً بلا فوائد</span></div>
+<div class="row"><span>${I('truck').replace('<svg','<svg width="14" height="14" style="vertical-align:-2px;stroke:currentColor;fill:none;stroke-width:2"')} يصل الرياض غداً</span><b style="font:800 17px Alexandria">${R('3,699')}</b></div>
+<div class="cta2">أضف إلى السلة</div></div>`)],
+S10:['نتائج البحث','بحث يفهم الهمزة والتاء المربوطة، عبر كل الأقسام.',()=>PH(head('بحث',{right:'search'})+`<div class="body">
+<div class="inp on" style="text-align:right;direction:rtl">ببجي</div>
+<div style="color:var(--faint)">١٢ نتيجة في البطاقات</div>
+${[['شدّات ببجي ٦٠',4],['شدّات ببجي ٣٢٥',19],['شدّات ببجي ٦٦٠',37],['شدّات ببجي ١٨٠٠',92],['شدّات ببجي ٣٨٥٠',185]].map(r=>`<div class="li"><span class="ic" style="background:#C97A00">${L('pubg','16px').replace('class="lg"','class="lg" style="filter:brightness(0) invert(1);height:16px"')}</span><div class="gr"><b>${r[0]}</b><span>شحن مباشر بالـ ID · فوري</span></div>${R(r[1])}</div>`).join('')}
+<div class="box" style="background:var(--zone);border:0">هل تقصد: <b>بطاقات Google Play</b>؟</div></div>`,1)],
+S11:['العروض والقصص','قصص العروض وبنرات الحملات من لوحة التحكم.',()=>PH(head('العروض')+`<div class="body">
+<div class="row" style="gap:8px">${[['#FF5A36','الجمعة'],['#6D28D9','ألعاب'],['#0F766E','سفر'],['#12151F','آيفون']].map(s=>`<div style="text-align:center;font-size:10.5px"><div style="width:52px;height:52px;border-radius:50%;padding:2.5px;background:conic-gradient(var(--hot),#FFB224,var(--hot))"><div style="width:100%;height:100%;border-radius:50%;background:${s[0]};border:2px solid #fff"></div></div>${s[1]}</div>`).join('')}</div>
+<div class="ban" style="background:#6D28D9;padding:16px"><div><b style="font-size:16px">شدّات ببجي بنقاط مضاعفة</b>حتى نهاية الأسبوع</div></div>
+<div class="ban" style="background:#0F766E;padding:16px"><div><b style="font-size:16px">eSIM أوروبا ١٠ جيجا</b>${R(59)} بدل ${R(69)}</div></div>
+<div class="ban" style="background:var(--ink);padding:16px"><div><b style="font-size:16px">آيفون ١٦ مع كفر مجاناً</b>وقسّمها مع تابي وتمارا</div></div></div>`,0)],
+S12:['السلة','الأكواد والأجهزة معاً، مع طريقة تسليم كل منهما.',()=>PH(head('السلة',{right:'user'})+`<div class="body">
+<div class="li"><span class="ic" style="background:#0B3B8F">${L('playstation','15px').replace('class="lg"','class="lg" style="filter:brightness(0) invert(1);height:15px"')}</span><div class="gr"><b>بلايستيشن ١٠٠</b><span>كود · يصل فوراً</span></div>${R(100)}</div>
+<div class="li"><span class="phn" style="width:34px;height:40px;border-radius:9px">${PHONE(18,34,'#C9D3E6')}</span><div class="gr"><b>Galaxy S25 · 256GB</b><span>شحن · يصل خلال ١–٢ يوم</span></div>${R('3,499')}</div>
+<div class="li"><span class="ic">${I('plug')}</span><div class="gr"><b>شاحن ٢٥ واط</b><span>شحن مع الجهاز</span></div>${R(79)}</div>
+<div class="box"><div class="row"><span>كود الخصم</span><span class="pill h">BAQ5</span></div></div>
+<div class="box"><div class="row"><span>المجموع</span>${R('3,678')}</div><div class="row"><span>الشحن</span><span class="pill g">مجاني</span></div><div class="row"><span>نقاط ستكسبها</span><span>٣٦٧ نقطة</span></div><div class="row" style="font-weight:700"><span>الإجمالي شامل الضريبة</span>${R('3,678')}</div></div>
+<div class="cta2">إتمام الطلب</div></div>`,3)],
+S13:['الدفع','رقم موثّق، وعنوان للأجهزة، وطرق الدفع.',()=>PH(head('إتمام الطلب',{right:'lock'})+`<div class="body">
+<div class="box"><div class="row"><b>رقم الجوال</b><span class="pill g">موثّق بـ OTP</span></div><span class="n">055 123 4567</span></div>
+<div class="box"><div class="row"><b>عنوان التوصيل</b><span style="color:var(--hot2);font-size:11px">تغيير</span></div><span style="color:var(--soft)">الرياض، حي الياسمين · العنوان الوطني RRRD2929</span></div>
+<b>طريقة الدفع</b>
+${[['mada','مدى',1],['applepay','Apple Pay',0],['stcpay','stc pay',0],['visa','بطاقة ائتمانية',0],['tabby','قسّمها على ٤',0]].map(p=>`<div class="li" style="border:1.5px solid ${p[2]?'var(--hot)':'var(--line)'};border-radius:12px;padding:7px 10px;margin-bottom:5px;${p[2]?'background:var(--hotz)':''}"><span style="width:42px;display:grid;place-items:center">${L(p[0],'18px')}</span><div class="gr"><b>${p[1]}</b></div><span style="width:14px;height:14px;border-radius:50%;border:${p[2]?'4px solid var(--hot)':'2px solid #C9CDD8'}"></span></div>`).join('')}
+<div class="cta2">ادفع ${R('3,678')}</div></div>`)],
+S14:['ظهور الكود','حالة حية من الدفع إلى التسليم، ثم الكود ونسخه.',()=>PH(head('تم الطلب',{right:'chat'})+`<div class="body">
+<div style="text-align:center"><span style="display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--okz);color:var(--ok);font:800 24px Alexandria">✓</span><b style="display:block;font:800 16px Alexandria;margin-top:4px">وصل كودك</b><span style="color:var(--faint)">خلال ٦٫٤ ثانية</span></div>
+<div class="box">${['تم الدفع بمدى','اجتاز فحص الأمان','أُصدر الكود من المورّد','أُرسل بالرسالة وواتساب'].map(s=>`<div class="step"><i>✓</i>${s}</div>`).join('')}</div>
+<div class="code"><span style="font-size:11px;color:var(--ok)">بلايستيشن ١٠٠ ر.س · متجر السعودية</span><b>X7KQ-92LM-4TRA</b><span class="row" style="justify-content:center;gap:4px;color:var(--ok);font-weight:600">${I('copy').replace('<svg','<svg width="14" height="14" style="stroke:currentColor;fill:none;stroke-width:2"')} نسخ الكود</span></div>
+<div class="box" style="background:var(--zone);border:0"><b>طريقة الاستخدام</b><br>PlayStation Store ← استبدال الرموز ← الصق الكود</div>
+<div class="cta2 line">الكود لم يعمل؟</div>
+<div class="demo">كود توضيحي</div></div>`)],
+S15:['طلب قيد المراجعة','نتحقق من الدفع، وإن لم يُراجع خلال ٣٠ دقيقة يُسترد تلقائياً.',()=>PH(head('طلبك قيد المراجعة',{right:'chat'})+`<div class="body" style="justify-content:center;text-align:center;gap:14px">
+<span style="display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--warnz);color:var(--warn);margin-inline:auto">${I('clock').replace('<svg','<svg width="40" height="40" style="stroke:currentColor;fill:none;stroke-width:1.8"')}</span>
+<b style="font:800 17px Alexandria">نتحقق من الدفع لحمايتك</b>
+<span style="color:var(--soft)">يحدث هذا لبعض الطلبات الأولى أو الكبيرة. غالباً يكتمل خلال دقائق، وتصلك رسالة فوراً.</span>
+<div class="box" style="text-align:start"><div class="row"><span>الطلب</span><span class="n">#BQ-20418</span></div><div class="row"><span>الحد الأقصى للمراجعة</span><b>٣٠ دقيقة</b></div><div class="row"><span>بعدها</span><span>استرداد تلقائي كامل</span></div></div>
+<div class="cta2 line" style="margin-top:0">${L('whatsapp','16px')} تحدث معنا على واتساب</div></div>`)],
+S16:['تسليم eSIM','QR وتثبيت بضغطة، ودليل بالصور.',()=>PH(head('eSIM تركيا جاهزة')+`<div class="body">
+<div style="display:grid;place-items:center;padding:8px;border:1px solid var(--line);border-radius:16px"><svg viewBox="0 0 29 29" width="140" height="140" aria-label="رمز QR توضيحي">${(()=>{let o='';let s=7;for(let y=0;y<29;y++)for(let x=0;x<29;x++){s=(s*1103515245+12345)&0x7fffffff;const f=(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);if(f){const bx=x>20?21:0,by=y>20?21:0,dx=x-bx,dy=y-by;if(dx===0||dy===0||dx===6||dy===6||(dx>1&&dx<5&&dy>1&&dy<5))o+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}else if(s%3===0)o+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return o})()}</svg></div>
+<div class="cta2" style="margin-top:0">ثبّت بضغطة واحدة</div>
+<div class="box">${['الإعدادات ← الخلوي ← إضافة eSIM','اختر «استخدام رمز QR» أو اضغط الزر أعلاه','فعّل «تجوال البيانات» عند الوصول'].map((s,i)=>`<div class="step p"><i style="font:700 10px Alexandria;color:var(--ink)">${i+1}</i>${s}</div>`).join('')}</div>
+<div class="row"><span style="color:var(--faint)">١٠ جيجا · ١٥ يوماً</span><span class="pill g">جاهزة للتثبيت</span></div>
+<div class="demo">رمز QR توضيحي</div></div>`)],
+S17:['إهداء كود','رقم المستلم، ورسالة، وموعد التسليم.',()=>PH(head('أهدِ بطاقة')+`<div class="body">
+<div class="card3d" style="background:linear-gradient(135deg,#0E8FB0,#0B5E8F);height:104px">${L('appstore','26px')}<b style="font:800 15px Alexandria;position:relative;z-index:1">هدية لك من سارة</b></div>
+<div class="chips">${[50,100,200].map((v,i)=>`<div class="chip${i===1?' on':''}">${R(v)}</div>`).join('')}</div>
+<span style="color:var(--faint)">رقم المستلم</span><div class="inp">050 987 6543</div>
+<span style="color:var(--faint)">رسالتك</span><div class="inp" style="text-align:right;direction:rtl;font-weight:500;font-size:13px;height:58px">كل عام وأنت بخير، استمتع بالألعاب</div>
+<div class="seg"><span class="on">الآن</span><span>في موعد محدد</span></div>
+<div class="cta2">أرسل الهدية ${R(100)}</div></div>`)],
+S18:['من نحن والسياسات','الهوية التجارية والسياسات، كما يطلب نظام التجارة الإلكترونية.',()=>PH(head('عن باقتك')+`<div class="body">
+<div class="box" style="text-align:center"><span class="lgo" style="display:inline-flex;align-items:center;gap:6px;font:800 18px Alexandria"><i style="width:26px;height:26px;border-radius:8px;background:var(--hot);display:grid;place-items:center">${BOLT}</i>باقتك</span><div style="color:var(--soft);margin-top:4px">شحن، خط، أو جوال. في ثواني.</div></div>
+${['من نحن','الأسئلة الشائعة','سياسة الاستبدال والاسترجاع','سياسة الخصوصية','الشروط والأحكام','تواصل معنا'].map(t=>`<div class="li"><div class="gr"><b>${t}</b></div><span class="ic" style="transform:scaleX(-1)">${I('back')}</span></div>`).join('')}
+<div class="box" style="background:var(--zone);border:0;font-size:11px;color:var(--soft)">السجل التجاري: يُضاف بعد الإصدار · الرقم الضريبي: يُضاف · موثّق في المركز السعودي للأعمال</div>
+<div class="row" style="justify-content:center;gap:8px">${['mada','applepay','visa','mastercard','tabby','tamara'].map(k=>L(k,'15px')).join('')}</div></div>`,4)],
+A1:['الدخول','دخول برقم الجوال ورمز OTP، بلا كلمة مرور.',()=>PH(`<div class="body" style="justify-content:center;gap:14px;padding-top:30px">
+<div style="text-align:center"><span style="display:inline-grid;place-items:center;width:56px;height:56px;border-radius:17px;background:var(--hot)">${BOLT.replace(/13/g,'28')}</span><b style="display:block;font:800 20px Alexandria;margin-top:10px">أهلاً بك في باقتك</b><span style="color:var(--faint)">أرسلنا رمزاً إلى 055 123 4567</span></div>
+<div class="otp"><span>4</span><span>8</span><span>1</span><span class="on">|</span><span></span><span></span></div>
+<div style="text-align:center;color:var(--faint)">إعادة الإرسال بعد <b class="n">00:42</b></div>
+<div class="cta2" style="margin-top:6px">تأكيد</div>
+<div style="text-align:center;color:var(--faint);font-size:11px">أو أرسل الرمز عبر ${L('whatsapp','13px')} واتساب</div></div>`)],
+A2:['طلباتي','كل الطلبات، مع تصفية الأكواد وeSIM والأجهزة.',()=>PH(head('طلباتي',{right:'search'})+`<div class="body">
+<div class="seg"><span class="on">الكل</span><span>أكواد</span><span>eSIM</span><span>أجهزة</span></div>
+${[['بلايستيشن ١٠٠','اليوم ٩:١٢ م','g','تم التسليم',100],['Galaxy S25','أمس','w','في الطريق','3,499'],['eSIM تركيا ١٠ جيجا','١٤ ديسمبر','g','مفعّلة',59],['سوا لايك','١ ديسمبر','g','تم التسليم',65],['شدّات ببجي ٦٦٠','٢٨ نوفمبر','g','تم التسليم',37],['آيتونز ٥٠','٢٠ نوفمبر','h','مُسترد',50]].map(o=>`<div class="li"><span class="ic">${I(o[0].startsWith('Galaxy')?'phone':o[0].startsWith('eSIM')?'globe':'bolt')}</span><div class="gr"><b>${o[0]}</b><span>${o[1]}</span></div><div style="text-align:end">${R(o[4])}<br><span class="pill ${o[2]}">${o[3]}</span></div></div>`).join('')}
+</div>`,4)],
+A3:['تفاصيل الطلب','تتبع الشحنة، والفاتورة، وطلب الإرجاع.',()=>PH(head('طلب #BQ-20391',{right:'chat'})+`<div class="body">
+<div class="li"><span class="phn" style="width:40px;height:48px;border-radius:9px">${PHONE(22,40,'#C9D3E6')}</span><div class="gr"><b>Galaxy S25 · 256GB</b><span>IMEI يُسجل عند التغليف</span></div>${R('3,499')}</div>
+<div class="box"><div class="row"><b>الشحنة</b>${L('smsa','18px')}</div>${[['تم الطلب','١٨ ديسمبر ١٠:٢٠ ص',1],['تم التغليف','١٨ ديسمبر ٤:٠٥ م',1],['مع شركة الشحن','١٩ ديسمبر ٨:٣٠ ص',1],['خرج للتوصيل','',0],['تم التسليم مع رمز OTP','',0]].map(s=>`<div class="step${s[2]?'':' p'}"><i>${s[2]?'✓':''}</i><span style="flex:1">${s[0]}</span><span style="color:var(--faint);font-size:10px">${s[1]}</span></div>`).join('')}</div>
+<div class="row" style="gap:8px"><div class="cta2 line" style="flex:1;margin:0;font-size:12px">الفاتورة الضريبية</div><div class="cta2 line" style="flex:1;margin:0;font-size:12px">طلب إرجاع</div></div>
+<div class="box" style="background:var(--zone);border:0;font-size:11px">رقم التتبع <span class="n">SMSA 2900183374</span></div></div>`,4)],
+A4:['أكوادي','كل الأكواد مخفية، وتظهر مجدداً بعد OTP جديد.',()=>PH(head('أكوادي',{right:'lock'})+`<div class="body">
+<div class="box" style="background:var(--zone);border:0;display:flex;gap:8px;align-items:center"><span class="ic" style="background:#fff">${I('lock')}</span><span>لحمايتك، يظهر الكود كاملاً بعد رمز تحقق</span></div>
+${[['بلايستيشن ١٠٠','#0B3B8F','playstation','X7KQ-••••-••••'],['شدّات ببجي ٦٦٠','#C97A00','pubg','PB66-••••-••••'],['سوا لايك ٦٥','#4F008C','','8391 •••• ••••'],['آيتونز ٥٠','#0E8FB0','appstore','XLMN-••••-••••']].map(c=>`<div class="li"><span class="ic" style="background:${c[1]};color:#fff">${c[2]?L(c[2],'15px').replace('class="lg"','class="lg" style="filter:brightness(0) invert(1);height:15px"'):I('bolt')}</span><div class="gr"><b>${c[0]}</b><span class="n" style="font-family:ui-monospace,Menlo,monospace">${c[3]}</span></div><span class="pill h">إظهار</span></div>`).join('')}
+</div>`,4)],
+A5:['أرقامي','أرقام العائلة مع مشغّليها، للشحن بضغطة.',()=>PH(head('أرقامي',{right:'user'})+`<div class="body">
+${[['رقمي','055 123 4567','stc'],['أمي','054 777 2211','mobily'],['أحمد','059 300 8899','zain'],['السائق','057 120 4455','lebara']].map(n=>`<div class="li"><span style="width:46px;height:34px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;padding:3px">${L(n[2],'20px')}</span><div class="gr"><b>${n[0]}</b><span class="n">${n[1]}</span></div><span class="pill h">${I('bolt').replace('<svg','<svg width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:2.4"')} اشحن</span></div>`).join('')}
+<div class="cta2 line">+ أضف رقماً</div>
+<div class="box" style="background:var(--zone);border:0">تذكير شهري بالشحن · <b>مفعّل</b></div></div>`,4)],
+A6:['شرائحي eSIM','الاستهلاك، والأيام المتبقية، وزيادة الباقة.',()=>PH(head('شرائحي')+`<div class="body">
+<div class="box" style="text-align:center"><svg viewBox="0 0 120 120" width="130" height="130" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#F5F6F9" stroke-width="14"/><circle cx="60" cy="60" r="48" fill="none" stroke="#FF5A36" stroke-width="14" stroke-dasharray="301" stroke-dashoffset="114" stroke-linecap="round" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="20" fill="#12151F">6.2</text><text x="60" y="76" text-anchor="middle" font-size="10" fill="#8A90A0">من 10 جيجا</text></svg><div class="row"><span>eSIM تركيا</span><span class="pill g">نشطة</span></div><div class="row"><span>تنتهي بعد</span><b>٩ أيام</b></div></div>
+<div class="cta2" style="margin-top:0">زد الباقة ٥ جيجا ${R(25)}</div>
+<div class="li"><span class="ic">${I('globe')}</span><div class="gr"><b>eSIM الإمارات · ٣ جيجا</b><span>انتهت · ٢ أكتوبر</span></div><span class="pill">منتهية</span></div></div>`,4)],
+A7:['النقاط','نقاط ومستويات، والنقاط خصم وليست نقداً.',()=>PH(head('نقاطي')+`<div class="body">
+<div class="box hot"><span style="opacity:.8">رصيد النقاط</span><b style="display:block;font:800 30px Alexandria">٢٬٤٨٠</b><span style="opacity:.8">تساوي خصم ${R(24.8)}</span></div>
+<div class="row"><b>المستوى الفضي</b><span style="color:var(--faint)">٥٢٠ نقطة للذهبي</span></div><div class="bar"><i style="width:78%"></i></div>
+${[['كل ١٠ ر.س على الألعاب','١٠ نقاط'],['كل ١٠ ر.س على الشحن','٢ نقطة'],['دعوة صديق','٢٠٠ نقطة'],['تقييم بعد الشراء','٢٠ نقطة']].map(r=>`<div class="li"><span class="ic">${I('star')}</span><div class="gr"><b>${r[0]}</b></div><span class="pill h">${r[1]}</span></div>`).join('')}
+<div class="demo">النقاط لا تُسحب ولا تُحوَّل نقداً</div></div>`,4)],
+A8:['ادعُ صديقاً','رابط وكود إحالة، ومكافأة للطرفين.',()=>PH(head('ادعُ صديقاً')+`<div class="body" style="gap:12px">
+<div style="text-align:center;padding:10px 0"><span style="display:inline-grid;place-items:center;width:70px;height:70px;border-radius:22px;background:var(--hotz);color:var(--hot2)">${I('gift').replace('<svg','<svg width="34" height="34" style="stroke:currentColor;fill:none;stroke-width:1.8"')}</span><b style="display:block;font:800 17px Alexandria;margin-top:8px">لك ولصديقك ٢٠٠ نقطة</b><span style="color:var(--soft)">عند أول طلب له بقيمة ٥٠ ر.س أو أكثر</span></div>
+<div class="code" style="border-color:var(--hot);background:var(--hotz)"><span style="font-size:11px;color:var(--hot2)">كودك</span><b>AHMD-200</b></div>
+<div class="cta2" style="margin-top:0">${L('whatsapp','16px')} شارك على واتساب</div>
+<div class="box"><div class="row"><span>أصدقاء انضموا</span><b>٤</b></div><div class="row"><span>نقاط كسبتها</span><b>٨٠٠</b></div></div></div>`,4)],
+A9:['الإعدادات','العناوين والبطاقات المحفوظة واللغة والإشعارات.',()=>PH(head('حسابي',{right:'cog'})+`<div class="body">
+<div class="row" style="justify-content:flex-start;gap:10px"><span style="width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 16px Alexandria">أ</span><div><b>أحمد</b><br><span class="n" style="color:var(--faint)">055 123 4567</span></div></div>
+${[['user','بياناتي'],['truck','عناويني (٢)'],['lock','بطاقاتي المحفوظة'],['bell','الإشعارات'],['globe','اللغة: العربية'],['shield','الخصوصية وحذف الحساب'],['chat','الدعم']].map(r=>`<div class="li"><span class="ic">${I(r[0])}</span><div class="gr"><b>${r[1]}</b></div><span class="ic" style="background:none;transform:scaleX(-1)">${I('back')}</span></div>`).join('')}
+</div>`,4)],
+A10:['الدعم على الطلب','بلاغ مربوط بالطلب، ومحادثة واتساب.',()=>PH(head('الدعم',{right:'chat'})+`<div class="body">
+<div class="box"><div class="row"><b>الكود لم يعمل</b><span class="pill w">قيد المعالجة</span></div><span style="color:var(--faint)">طلب #BQ-20418 · آيتونز ٥٠</span></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="align-self:flex-start;background:var(--zone);border-radius:12px;padding:7px 10px;max-width:80%">الكود يعطيني «تم استخدامه»</div>
+<div style="align-self:flex-end;background:var(--ink);color:#fff;border-radius:12px;padding:7px 10px;max-width:80%">آسفين على هذا. فتحنا بلاغاً مع المورّد، وسيصلك كود بديل خلال ١٥ دقيقة.</div>
+<div style="align-self:flex-end;background:var(--okz);color:var(--ok);border-radius:12px;padding:7px 10px;max-width:80%;font-weight:600">وصل الكود البديل ✓</div></div>
+<div class="row" style="color:var(--faint);font-size:11px"><span>وقت الرد الأول</span><b class="n" style="color:var(--ok)">2m 40s</b></div>
+<div class="cta2">${L('whatsapp','16px')} تابع على واتساب</div></div>`,4)]
+};
+
+/* ===== desktop chrome ===== */
+const NAV=['لوحة اليوم','الطلبات الحية','الاحتيال','مخزون الأكواد','المورّدون','الكتالوج','eSIM','الأجهزة','بلاغات الأكواد','التقارير','الدعم','النقاط والحملات','الفريق','الإعدادات'];
+const DK=(act,t,sub,inner,url)=>`<div class="dk"><div class="dkb"><i></i><i></i><i></i><span>admin.baqatak.com/${url}</span></div><div class="dks"><div class="side"><span class="lgo"><i></i>باقتك</span>${NAV.map((n,i)=>`<span class="${i===act?'on':''}">${n}${i===2?'<b>٧</b>':''}</span>`).join('')}</div><div class="main"><div class="mh"><div><b>${t}</b><br><span>${sub}</span></div><span>بيانات توضيحية</span></div>${inner}</div></div></div>`;
+const KP=a=>`<div class="kp">${a.map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b><em class="${k[3]?'bad':''}">${k[2]}</em></div>`).join('')}</div>`;
+const T=(h,rows)=>`<table class="t"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const st=(c,t)=>`<span class="st ${c}">${t}</span>`;
+const hb=(p,c)=>`<div class="hb"><i class="${c||''}" style="width:${p}%"></i></div>`;
+const VB=a=>`<div class="vb">${a.map((v,i)=>`<i class="${i%5===4?'k':''}" style="height:${v}%"></i>`).join('')}</div>`;
+const B={
+B1:['لوحة اليوم','المبيعات والهامش وزمن الكود والفشل والاحتيال وأرصدة الموردين.',()=>DK(0,'لوحة اليوم','السبت ١٩ ديسمبر · تتحدث كل دقيقة',KP([['المبيعات اليوم','SAR 31,420','+12% عن السبت الماضي'],['الطلبات','412','٣٨٨ كوداً · ٢٤ جهازاً'],['زمن الكود p95','7.8s','ضمن الوعد'],['معلّقة للاحتيال','7','٢ أكثر من ٢٠ دقيقة',1]])+`<div class="cols" style="grid-template-columns:1.6fr 1fr;flex:1"><div class="pn"><h4>الطلبات بالساعة <small>اليوم</small></h4>${VB([12,8,5,4,3,6,14,22,30,34,38,41,46,44,52,60,58,66,72,80,92,88,70,40])}</div><div class="pn"><h4>أرصدة الموردين</h4>${T(['المورّد','الرصيد','يكفي'],[[L('resal','1.4em'),'SAR 42,100',st('g','٦ أيام')],[L('likecard','1.4em'),'SAR 9,300',st('w','يومان')],[L('esimvendor','1.4em'),'USD 3,200',st('g','١١ يوماً')]])}</div></div>`,'dashboard')],
+B2:['الطلبات الحية','من الدفع إلى التسليم، والفشل بالأحمر مع إعادة المحاولة.',()=>DK(1,'الطلبات الحية','٤١٢ طلباً اليوم · ٣ تحتاج تدخلاً',`<div class="kb">${[['تم الدفع',4,[['#20431','بلايستيشن ١٠٠'],['#20432','سوا لايك'],['#20433','Galaxy S25']]],['فحص الأمان',2,[['#20429','آيتونز ٢٠٠'],['#20430','ستيم ١٠٠']]],['الإصدار',3,[['#20426','ببجي ٦٦٠'],['#20427','eSIM مصر','r'],['#20428','رصيد زين ٥٠']]],['تم التسليم',403,[['#20425','بلايستيشن ٥٠'],['#20424','سوا بوست'],['#20423','Google Play ١٠٠']]]].map(c=>`<div class="kc"><b>${c[0]}<span class="st">${c[1]}</span></b>${c[2].map(t=>`<div class="kt ${t[2]||''}"><b class="n">${t[0]}</b><span>${t[1]}${t[2]?' · فشل المورّد، أُعيد للاحتياطي':''}</span></div>`).join('')}</div>`).join('')}</div>`,'orders/live')],
+B3:['تفاصيل الطلب','السجل الزمني، والدفع، ونقاط الخطر، ونداءات المورّد.',()=>DK(1,'طلب #BQ-20418','آيتونز ٢٠٠ ر.س · 055 123 4567',`<div class="cols" style="grid-template-columns:1fr 1fr;flex:1"><div class="pn"><h4>السجل الزمني</h4><div class="tl2">${[['تم الدفع بمدى','21:12:04'],['فحص الأمان: نقاط ٢٢ من ١٠٠','21:12:05'],['طلب من رصال','21:12:05'],['استلام الكود (1.9s)','21:12:07'],['إرسال SMS','21:12:07'],['إرسال واتساب','21:12:08'],['العميل عرض الكود','21:12:31']].map(e=>`<div>${e[0]}<span class="n">${e[1]}</span></div>`).join('')}</div></div><div style="display:flex;flex-direction:column;gap:1em"><div class="pn"><h4>الدفع</h4><div class="fld"><b>الطريقة</b>${L('mada','1.5em')}</div><div class="fld"><b>3D Secure</b>${st('g','ناجح')}</div><div class="fld"><b>المبلغ</b><span>SAR 200.00</span></div></div><div class="pn"><h4>الكود</h4><div class="fld"><b>الكود</b><span>XLMN-••••-••••</span></div><div class="fld"><b>مرات العرض</b><span>1</span></div><div class="fld"><b>التكلفة / الهامش</b><span>192.40 / 3.8%</span></div></div></div></div>`,'orders/BQ-20418')],
+B4:['طابور الاحتيال','الطلبات المعلّقة وأسبابها، وقبول أو رفض أو حظر.',()=>DK(2,'طابور الاحتيال','٧ طلبات معلّقة · استرداد تلقائي بعد ٣٠ دقيقة',T(['الطلب','المنتج','المبلغ','السبب','النقاط','المتبقي','الإجراء'],[['#20440','آيتونز ٥٠٠','SAR 500','بطاقة أجنبية + منتج عالي الخطر',st('r','٨٤'),'٢٤ د',st('g','قبول')+' '+st('r','رفض')],['#20437','ستيم ٢٠٠ ×٣','SAR 600','أول طلب فوق السقف',st('w','٦١'),'١٨ د',st('g','قبول')+' '+st('r','رفض')],['#20433','بلايستيشن ٤٠٠','SAR 400','٤ محاولات دفع في ١٠ دقائق',st('r','٧٧'),'١١ د',st('g','قبول')+' '+st('r','رفض')],['#20431','Google Play ٢٠٠','SAR 200','اختلاف دولة IP',st('w','٤٨'),'٩ د',st('g','قبول')+' '+st('r','رفض')],['#20428','رازر ١٠٠ ×٢','SAR 200','جهاز جديد + بطاقة جديدة',st('w','٥٢'),'٦ د',st('g','قبول')+' '+st('r','رفض')],['#20425','ببجي ١٨٠٠','SAR 92','الرقم في قائمة الحظر',st('r','٩٥'),'٣ د',st('r','رُفض تلقائياً')]])+`<div class="pn"><h4>خسارة الاحتيال هذا الشهر <small>الهدف أقل من ٠٫٣٪</small></h4><div class="fld"><b>المبلغ المسترد بسبب الاحتيال</b><span>SAR 1,240 · 0.14%</span></div></div>`,'fraud/queue')],
+B5:['القواعد وقوائم الحظر','قيم السقوف والسرعة، وقوائم الحظر.',()=>DK(2,'قواعد الأمان','التعديل يسجَّل باسم الموظف',`<div class="cols" style="grid-template-columns:1fr 1fr;flex:1"><div class="pn"><h4>السقوف</h4>${[['سقف أول طلب','SAR 200'],['سقف يومي (مدى)','SAR 1,000'],['سقف يومي (ائتمانية)','SAR 500'],['محاولات قبل التعليق','3 / 10 min'],['بطاقات لكل جوال يومياً','2'],['مهلة المراجعة','30 min']].map(f=>`<div class="fld"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div><div class="pn"><h4>قوائم الحظر <small>٣١٢ عنصراً</small></h4>${T(['النوع','القيمة','السبب'],[['جوال','05•• ••• 4471','استرداد بنكي'],['بطاقة','BIN 4•••• · ••92','احتيال مؤكد'],['جهاز','fp_8c1e…','٦ حسابات'],['IP','185.••.••.12','وكيل VPN'],['بريد','••••@temp-mail','مؤقت']])}</div></div>`,'fraud/rules')],
+B6:['مخزون الأكواد','المخزون لكل منتج، وأيام التغطية، ورفع الدفعات.',()=>DK(3,'مخزون الأكواد','المخزون المحلي احتياطي، والإصدار الأساسي من API المورّد',T(['المنتج','المخزون','بيع/يوم','التغطية','الانتهاء',''],[['سوا لايك ٦٥','420','96',hb(70),'2027-06',st('g','جيد')],['بلايستيشن ١٠٠','88','41',hb(36,'w'),'2027-12',st('w','يومان')],['ببجي ٦٦٠','—','132',hb(100),'API',st('g','API')],['آيتونز ٥٠','35','28',hb(20,'r'),'2027-09',st('r','أقل من يوم')],['موبايلي ٥٠','310','60',hb(82),'2027-03',st('g','جيد')],['زين ٢٥','150','44',hb(55),'2027-05',st('g','جيد')]])+`<div class="pn"><h4>رفع دفعة <small>CSV مشفر · فحص التكرار تلقائي</small></h4><div class="fld"><b>آخر دفعة</b><span>500 كود · 0 مكرر · بواسطة سارة</span></div></div>`,'codes/stock')],
+B7:['المورّدون','الأرصدة ونسبة النجاح وسرعة الاستجابة والأكواد التالفة.',()=>DK(4,'المورّدون','الأولوية في الإصدار تتغير تلقائياً حسب الأداء',T(['المورّد','الأولوية','الرصيد','النجاح','السرعة p95','الأكواد التالفة'],[[L('resal','1.5em'),'1','SAR 42,100',hb(99.6),'1.9s','0.04%'],[L('likecard','1.5em'),'2','SAR 9,300',hb(98.1,'w'),'3.4s','0.11%'],[L('onecard','1.5em'),'3','SAR 0',hb(0,'r'),'—','—'],[L('esimvendor','1.5em'),'1','USD 3,200',hb(99.2),'2.6s','—']])+`<div class="cols" style="grid-template-columns:1fr 1fr"><div class="pn"><h4>تنبيه</h4><div class="fld"><b>رصيد LikeCard يكفي يومين</b>${st('w','اشحن المحفظة')}</div></div><div class="pn"><h4>آخر ساعة</h4><div class="fld"><b>طلبات للموردين</b><span>612</span></div></div></div>`,'suppliers')],
+B8:['ربط الكتالوج والهامش','منتج سلة مقابل منتج المورّد، وحد أدنى للهامش.',()=>DK(5,'ربط الكتالوج','المنتج يتوقف تلقائياً إن نزل الهامش عن الحد',T(['منتج سلة','المورّد الأول','المورّد الثاني','التكلفة','السعر','الهامش','الحد'],[['بلايستيشن ١٠٠','Resal #PSN-SA-100','LikeCard #8812','94.10','100','5.9%','3%'],['ستيم ٢٠٠','Resal #STM-SA-200','LikeCard #9040','188.60','200','5.7%','3%'],['سوا لايك ٦٥','موزع stc','Resal','63.90','65','1.7%','1%'],['آيتونز ٥٠','Resal','LikeCard','48.70','50','2.6%','3%'],['eSIM تركيا ١٠ جيجا','eSIM-A #TR10','eSIM-B #TR-10G','27.40','59','53.6%','30%']]).replace('<td>2.6%</td>','<td>2.6% '+st('r','متوقف')+'</td>'),'catalog/mapping')],
+B9:['كتالوج eSIM','الدول والباقات وسعر المورّد مقابل سعرنا.',()=>DK(6,'كتالوج eSIM','١٢٤ باقة في ٣٠ وجهة',T(['الوجهة','الباقة','الشبكات','التكلفة','سعرنا','المبيعات/أسبوع',''],[['الإمارات','5GB · 7d','Etisalat، du','USD 4.10','SAR 29','96',st('g','نشط')],['مصر','10GB · 15d','Vodafone، Orange','USD 6.30','SAR 45','71',st('g','نشط')],['تركيا','10GB · 15d','Turkcell، Vodafone','USD 7.30','SAR 59','64',st('g','نشط')],['بريطانيا','20GB · 30d','EE، Three','USD 11.90','SAR 89','22',st('g','نشط')],['أوروبا','10GB · 30d','٣٩ دولة','USD 9.80','SAR 69','18',st('w','مراجعة السعر')],['جورجيا','3GB · 7d','Magti','USD 3.20','SAR 27','9',st('g','نشط')]]),'esim/catalog')],
+B10:['مخزون الأجهزة','الوحدات، وتسجيل IMEI عند التغليف، والضمان.',()=>DK(7,'مخزون الأجهزة','٤٢ منتجاً · قيمة المخزون SAR 286,400',T(['الجهاز','المتوفر','محجوز','التكلفة','السعر','المورّد',''],[['iPhone 16 128GB','6','2','3,390','3,699','موزع ١',st('g','متوفر')],['Galaxy S25 256GB','4','1','3,180','3,499','موزع ٢',st('g','متوفر')],['Redmi Note 14','12','0','760','899','موزع ٢',st('g','متوفر')],['Honor 400','2','1','1,390','1,599','موزع ١',st('w','قارب على النفاد')],['راوتر 5G','9','0','690','899','موزع ٣',st('g','متوفر')]])+`<div class="pn"><h4>التغليف اليوم <small>امسح IMEI قبل البوليصة</small></h4><div class="fld"><b>#BQ-20391 · Galaxy S25</b><span>IMEI 35•••••••••4471 ✓</span></div></div>`,'devices/stock')],
+B11:['بلاغات الأكواد','بلاغ العميل، ثم بلاغ مع المورّد، ثم الاستبدال أو الاسترداد.',()=>DK(8,'بلاغات الأكواد','٩ بلاغات هذا الأسبوع · متوسط الحل ١٤ دقيقة',T(['البلاغ','الطلب','المنتج','السبب','المورّد','الحالة'],[['#C-311','#20418','آيتونز ٥٠','«تم استخدامه»',L('resal','1.4em'),st('g','استُبدل')],['#C-310','#20377','ستيم ١٠٠','منطقة خاطئة',L('likecard','1.4em'),st('w','بانتظار المورّد')],['#C-309','#20301','بلايستيشن ٥٠','خطأ من العميل','—',st('','أُغلق مع شرح')],['#C-308','#20288','سوا ٦٥','لم يُشحن الرصيد','موزع stc',st('g','استُبدل')],['#C-307','#20260','ببجي ٣٢٥','الـ ID خاطئ','—',st('h','استرداد')]]),'codes/cases')],
+B12:['التقارير','المبيعات والهامش لكل قسم ومورّد، ومزيج الدفع، والاسترداد.',()=>DK(9,'التقارير','ديسمبر ٢٠٢٦ حتى اليوم',KP([['المبيعات','SAR 612K','+18%'],['الربح الإجمالي','SAR 46.8K','7.6%'],['العملاء العائدون','41%','+5 نقاط'],['المسترد','0.9%','منها احتيال 0.14%']])+`<div class="cols" style="grid-template-columns:1fr 1fr;flex:1"><div class="pn"><h4>الربح حسب القسم</h4>${[['الألعاب والتطبيقات',34],['eSIM السفر',27],['الأجهزة',19],['الإكسسوارات',12],['الشحن',8]].map(r=>`<div class="fld" style="gap:1em"><b style="flex:none;width:9em">${r[0]}</b>${hb(r[1]*2.5)}<span>${r[1]}%</span></div>`).join('')}</div><div class="pn"><h4>مزيج الدفع</h4>${[['mada','52%'],['applepay','24%'],['stcpay','11%'],['visa','8%'],['tabby','5%']].map(r=>`<div class="fld">${L(r[0],'1.4em')}<span>${r[1]}</span></div>`).join('')}</div></div>`,'reports')],
+B13:['صندوق الدعم','محادثات واتساب مربوطة بالطلبات، مع مؤقتات ورسائل جاهزة.',()=>DK(10,'صندوق الدعم','متوسط الرد الأول ٢:٤٠ دقيقة · الهدف ٥ دقائق',`<div class="cols" style="grid-template-columns:.9fr 1.6fr;flex:1"><div class="pn" style="padding:.5em">${[['أبو فهد','الكود لم يعمل','1:12',1],['Rahul','eSIM not working','3:40',0],['نورة','متى يصل الجوال؟','6:05',0],['خالد','أريد فاتورة','12:30',0]].map(c=>`<div class="fld" style="${c[3]?'background:var(--hotz);border-radius:.5em;padding:.5em':'padding:.5em'}"><div><b>${c[0]}</b><br><span style="background:none;padding:0;color:var(--faint)">${c[1]}</span></div>${st(c[2]>'5'?'w':'g',c[2])}</div>`).join('')}</div><div class="pn" style="display:flex;flex-direction:column;gap:.5em;background:#F7F8FA"><h4>أبو فهد · #BQ-20418 ${L('whatsapp','1.2em')}</h4><div class="bub">الكود يعطيني «تم استخدامه»</div><div class="bub me">آسفين على هذا. فتحنا بلاغاً مع المورّد، وسيصلك كود بديل خلال ١٥ دقيقة.</div><div class="bub">تمام شكراً</div><div class="fld" style="margin-top:auto"><b>ردود جاهزة</b><span style="direction:rtl">كود بديل · تأخر الشحن · طريقة التثبيت</span></div></div></div>`,'support')],
+B14:['النقاط والحملات','قواعد الكسب والاستبدال، والكوبونات، والبنرات.',()=>DK(11,'النقاط والحملات','٣ حملات نشطة',T(['الحملة','النوع','الفترة','الاستخدام','الكلفة','العائد',''],[['BAQ5 أول بطاقة ألعاب','كوبون ٥٪','ديسمبر','1,204','SAR 5,900','SAR 118K',st('g','نشطة')],['نقاط مضاعفة ببجي','نقاط ×٢','الأسبوع','860','SAR 1,700','SAR 32K',st('g','نشطة')],['آيفون مع كفر','هدية','ديسمبر','37','SAR 1,110','SAR 136K',st('g','نشطة')],['اليوم الوطني','كوبون ١٠٪','سبتمبر','2,410','SAR 14,200','SAR 160K',st('','انتهت')]])+`<div class="pn"><h4>قواعد النقاط</h4><div class="fld"><b>الألعاب</b><span>10 نقاط / 10 ر.س</span></div><div class="fld"><b>الشحن</b><span>2 نقطة / 10 ر.س</span></div></div>`,'loyalty')],
+B15:['الفريق والصلاحيات','المالك والتشغيل والدعم والمالية، مع تحقق بخطوتين.',()=>DK(12,'الفريق والصلاحيات','كل دخول وكل عرض لكود مسجّل',T(['الاسم','الدور','الصلاحيات','2FA','آخر دخول'],[['المالك','مالك','الكل',st('g','مفعّل'),'اليوم 10:02'],['سارة','تشغيل','الطلبات، المخزون، المورّدون',st('g','مفعّل'),'اليوم 09:40'],['محمد','دعم','الدعم، عرض الطلبات (بلا أكواد كاملة)',st('g','مفعّل'),'اليوم 11:15'],['ريم','مالية','التقارير، الاسترداد',st('g','مفعّل'),'أمس'],['فريقنا','تقني','الإعدادات والربط',st('g','مفعّل'),'أمس']])+`<div class="pn"><h4>سجل الوصول <small>آخر ٢٤ ساعة</small></h4><div class="fld"><b>عرض كود كامل</b><span>3 مرات · سارة</span></div></div>`,'team')],
+B16:['الإعدادات','مهلة الوعد، والرسائل، ومفاتيح الموردين في خزنة.',()=>DK(13,'الإعدادات','',`<div class="cols" style="grid-template-columns:1fr 1fr;flex:1"><div class="pn"><h4>الوعد والتسليم</h4>${[['مهلة الاسترداد التلقائي','3 min'],['كوبون الاعتذار','10 SAR'],['قنوات التسليم','SMS + WhatsApp + Email'],['ساعات الدعم','09:00–01:00']].map(f=>`<div class="fld"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}<div class="fld"><b>الإيقاف التلقائي عند نفاد الرصيد</b><span class="tg2"></span></div></div><div class="pn"><h4>الربط</h4>${[['salla','متصل · Webhooks'],['resal','مفتاح في الخزنة'],['likecard','مفتاح في الخزنة'],['unifonic','Sender: BAQATAK'],['whatsapp','قوالب معتمدة ٦']].map(f=>`<div class="fld">${L(f[0],'1.4em')}<span>${f[1]}</span></div>`).join('')}</div></div>`,'settings')]
+};
+
+/* ===== render gallery ===== */
+const groups={S:Object.keys(S).filter(k=>k[0]==='S'),A:Object.keys(S).filter(k=>k[0]==='A'),B:Object.keys(B)};
+const ALL=Object.assign({},S,B);
+for(const g of ['S','A','B'])$('gal'+g).innerHTML=groups[g].map(k=>`<figure class="fig" id="${k}">${ALL[k][2]()}<figcaption><b><em>${k}</em>${ALL[k][0]}</b><span>${ALL[k][1]}</span></figcaption></figure>`).join('');
+$('heroPh').innerHTML=S.S2[2]()+S.S1[2]()+S.S14[2]();
+function showTab(g){for(const x of ['S','A','B']){$('gal'+x).hidden=x!==g;$('t-'+x).setAttribute('aria-selected',x===g)}}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.g)});
+$('tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const o=['S','A','B'],c=o.findIndex(x=>$('t-'+x).getAttribute('aria-selected')==='true'),n=o[(c+(e.key==='ArrowLeft'?1:2))%3];showTab(n);$('t-'+n).focus()});
+
+/* sitemap */
+const MAP=[['المتجر','var(--hot)',[['الرئيسية',['S1','S11','S10']],['الشحن',['S2','S3']],['البطاقات والألعاب',['S4','S5','S17']],['eSIM للسفر',['S6','S7','S16']],['الأجهزة',['S8','S9']],['السلة والدفع',['S12','S13','S14','S15']],['صفحات ثابتة',['S18']]]],
+['حساب العميل','var(--ink)',[['الدخول',['A1']],['الطلبات',['A2','A3']],['الأكواد والأرقام',['A4','A5']],['eSIM والنقاط',['A6','A7','A8']],['الإعدادات والدعم',['A9','A10']]]],
+['لوحة التشغيل','var(--sky)',[['المتابعة',['B1','B2','B3']],['الأمان',['B4','B5']],['المخزون والموردون',['B6','B7','B8','B9','B10','B11']],['الأعمال',['B12','B14']],['الفريق والدعم',['B13','B15','B16']]]]];
+$('map').innerHTML=MAP.map((m,mi)=>`<div class="mapc"><h3><i style="background:${m[1]}">${['م','ح','ل'][mi]}</i>${m[0]}</h3><ul class="tree">${m[2].map(b=>`<li><span>${b[0]}</span><ul>${b[1].map(k=>`<li><a href="#${k}" data-k="${k}"><b>${k}</b>${ALL[k][0]}</a></li>`).join('')}</ul></li>`).join('')}</ul><p class="note" style="margin-top:12px">${mi===0?'العنوان: baqatak.com':mi===1?'العنوان: baqatak.com/account':'العنوان: admin.baqatak.com'}</p></div>`).join('');
+$('map').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;e.preventDefault();const k=a.dataset.k;showTab(k[0]==='B'?'B':k[0]);const f=$(k);f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});f.classList.add('flash');setTimeout(()=>f.classList.remove('flash'),1600)});
+
+/* lines */
+const LINES=[['بطاقات رقمية','g','الإطلاق','شحن كل المشغّلين، وألعاب، ومتاجر تطبيقات، وتسوق. يصل الكود خلال ثوانٍ.',['stc','mobily','zain','salam','virgin','lebara','redbull','yaqoot','playstation','steam','nintendo','roblox','pubg','razer','appstore','googleplay','netflix','amazon']],
+['eSIM للسفر','g','الإطلاق','أهم ٣٠ وجهة للمسافر السعودي، مع فحص التوافق قبل الدفع وتثبيت بضغطة. هامشه الأعلى بين الأقسام.',['esimvendor','apple','samsung','googleplay']],
+['أجهزة وإكسسوارات','g','الإطلاق','٣٠–٦٠ جهازاً مختاراً، وراوترات وماي فاي، وشواحن وكفرات وسماعات. تقسيط مع تابي وتمارا.',['apple','samsung','xiaomi','honor','huawei','tabby','tamara']],
+['شرائح محلية','w','بعد اتفاق المشغّل','شريحة وeSIM محلية عبر نفاذ، ونقل الرقم، وعمولة على كل خط. مبنية على دراسة مشروع صلة.',['salam','lebara','redbull','nafath']]];
+$('lines').innerHTML=LINES.map(l=>`<div class="card line"><div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>${l[0]}</h3><span class="tag ${l[1]}">${l[2]}</span></div><p>${l[3]}</p><div class="logos">${l[4].map(k=>L(k,'28px')).join('')}</div></div>`).join('');
+
+/* platform comparison */
+const CMP=[['متجر عربي وثقة سعودية وإطلاق سريع','y:نعم','y:نعم','m:بقالب (عندنا رواج)','m:نبنيه'],['مدى، Apple Pay، stc pay، تابي، تمارا','y:مدمج','y:مدمج','m:تطبيقات','y:Moyasar / HyperPay'],['فاتورة زاتكا والضريبة','y:نعم','y:نعم','m:تطبيق','m:نربطها'],['شحن الأجهزة والدفع عند الاستلام','y:نعم','y:نعم','m:تطبيقات','m:نربطها'],['منتج بطاقة رقمية يظهر كوده بعد الدفع','y:نعم، نوع «بطاقة رقمية»، والأكواد تُرفع يدوياً','y:نعم، نوع «قسيمة» من باقة Rise، والأكواد يدوياً أو بملف أو API','m:تطبيقات','y:نعم'],['إصدار الكود لحظياً من API المورّد','x:يحتاج تطبيقاً','x:يحتاج تطبيقاً','x:يحتاج تطبيقاً','y:نعم'],['قواعد مكافحة الاحتيال للأكواد','m:جزئي','m:جزئي','m:تطبيقات','y:كاملة'],['تسليم eSIM السفر','m:تطبيق','m:تطبيق','m:تطبيق','y:نعم'],['شريحة محلية مع نفاذ وتفعيل المشغّل','x:لا','x:لا','x:لا','y:الخيار الوحيد'],['محفظة للمحلات والموزعين','x:لا','x:لا','x:لا','y:نعم'],['تطبيق جوال باسم المتجر','m:إضافة مدفوعة','m:إضافة مدفوعة','m:تطبيقات','y:Flutter'],['الاشتراك الشهري (تقريبي)','باقة مجانية، والمدفوعة ٩٩–٣٩٩ ر.س','١٤٩–٥٩٩ ر.س','من ٣٩ دولاراً مع التطبيقات','استضافة ووقت الفريق'],['حتى أول طلب','y:١–٢ أسبوع','y:١–٢ أسبوع','m:٢–٣ أسابيع','m:٨–١٢ أسبوعاً']];
+const cell=v=>{const m=/^([ymx]):(.*)$/.exec(v);return m?`<td class="${m[1]}">${m[2]}</td>`:`<td>${v}</td>`};
+$('cmp').innerHTML=`<table><thead><tr><th>ما نحتاجه</th><th>${L('salla','30px')}<br>سلة</th><th>${L('zid','30px')}<br>زد</th><th>${L('shopify','30px')}<br>شوبيفاي</th><th class="colus"><span class="mk" style="display:inline-grid;width:30px;height:30px;border-radius:9px;background:var(--hot);place-items:center">${BOLT}</span><br>منصة باقتك</th></tr></thead><tbody>${CMP.map(r=>`<tr><td><b style="font-weight:600">${r[0]}</b></td>${r.slice(1).map(cell).join('')}</tr>`).join('')}</tbody></table>`;
+$('opts').innerHTML=[['الخيار ١','سلة فقط','الأرخص والأسرع، لكن الأكواد تُدخل يدوياً، والحماية من الاحتيال ضعيفة، ولا شرائح. يتوقف عن النمو بعد مئات الطلبات يومياً.',['salla']],['الخيار ٢ · ننصح به','سلة ومحرك باقتك','سلة تتولى المتجر والأجهزة والدفع والفواتير، ومحركنا يتولى الأكواد والـ eSIM والأمان. ينتقل المحرك معنا إن غيّرنا المنصة.',['salla','digitalocean'],1],['الخيار ٣','منصة باقتك وتطبيقها','تحكم كامل وتطبيق ومحفظة للموزعين، لكن أول طلب بعد ٨–١٢ أسبوعاً، والدفع والفواتير والشحن مسؤوليتنا.',['flutter','digitalocean']]].map(o=>`<div class="card opt${o[4]?' rec':''}"><span class="tag ${o[4]?'h':''}">${o[0]}</span><h3 style="margin-top:10px">${o[1]}</h3><p>${o[2]}</p><div class="logos">${o[3].map(k=>L(k,'24px')).join('')}</div></div>`).join('');
+
+/* tools */
+const TOOLS=[['منصة المتجر','الواجهة والطلبات والفواتير',[['salla','المتجر، الأجهزة، الطلبات، الفواتير، ربط الدفع والشحن','٩٩–٣٩٩ ر.س شهرياً',1],['zid','بديل محلي: نوع «قسيمة» للأكواد من باقة Rise، وإضافة الأكواد عبر API','١٤٩–٥٩٩ ر.س شهرياً'],['shopify','بديل عالمي يحتاج تطبيقات للسوق السعودي','من ٣٩ دولاراً + تطبيقات']]],
+['الدفع','كل طرق الدفع التي يتوقعها العميل السعودي',[['sallapay','بوابة سلة: مدى وفيزا وماستركارد وApple Pay وstc pay','نحو ١٪ مدى · ٢–٢٫٩٪ بطاقات',1],['mada','البطاقة الأكثر استخداماً، والأقل رسوماً','ضمن البوابة',1],['applepay','الدفع بلمسة','ضمن البوابة',1],['stcpay','محفظة stc','ضمن البوابة',1],['visa','البطاقات الائتمانية مع 3D Secure','ضمن البوابة',1],['tabby','تقسيط الأجهزة على ٤ دفعات','٤–٧٪ على الطلب',1],['tamara','تقسيط الأجهزة','٤–٧٪ على الطلب',1],['moyasar','بوابتنا عند الانتقال لمنصتنا','نحو ١٪ مدى · ٢٫٢–٢٫٩٪ بطاقات'],['hyperpay','بوابة للحجم الكبير','بعرض سعر']]],
+['موردو البطاقات','نوقّع مع اثنين: أساسي واحتياطي',[['resal','سعودي، API للموزعين، كتالوج واسع','خصم من القيمة + محفظة مسبقة',1],['likecard','كتالوج ٣٠٠٠+ بطاقة، قطاع الأعمال','خصم + محفظة مسبقة',1],['onecard','سوق قسائم في الرياض','بعرض سعر'],['salla','«سوق الجملة» داخل سلة (للمتاجر السعودية)','بسعر الجملة'],['ding','عالمي، تغطية السعودية تُفحص','بعرض سعر'],['reloadly','عالمي، تغطية السعودية تُفحص','بعرض سعر']]],
+['eSIM السفر','مورّدان بالعلامة البيضاء',[['esimvendor','مورّد B2B أساسي، API وتسعير بالجملة','الهامش ٣٥–٧٠٪',1],['airalo','منافس، ومرجع للأسعار','—'],['holafly','منافس، ومرجع للأسعار','—']]],
+['الشحن','للأجهزة والإكسسوارات',[['smsa','شحن محلي عبر سلة، ودفع عند الاستلام','١٨–٣٠ ر.س للطرد',1],['aramex','خدمة البضائع الثمينة للجوالات','٢٢–٣٥ ر.س للطرد',1],['spl','البريد السعودي، تغطية واسعة','١٥–٢٥ ر.س للطرد'],['naqel','بديل محلي','بعرض سعر'],['torod','مجمّع شركات شحن لمنصتنا لاحقاً','حسب الشركة']]],
+['الرسائل والتواصل','تسليم الكود والدعم',[['unifonic','رسائل نصية باسم BAQATAK، مسجلة لدى الهيئة','٠٫٠٧–٠٫١٢ ر.س للرسالة',1],['taqnyat','مزوّد رسائل احتياطي','مماثل',1],['whatsapp','واتساب للأعمال: تسليم الأكواد والدعم','٠٫٠٥–٠٫١٥ ر.س للرسالة',1],['gmail','بريد على النطاق: info@baqatak.com','٢٥–٤٠ ر.س للمستخدم']]],
+['الاستضافة والتقنية','لمحرك باقتك ولوحة التشغيل',[['digitalocean','الخادم وقاعدة البيانات والنسخ الاحتياطي (أو سحابة داخل المملكة إن لزم)','٢٥٠–٦٠٠ ر.س شهرياً',1],['cloudflare','DNS والحماية والشهادات','مجاني–٨٠ ر.س',1],['sentry','مراقبة الأخطاء والتنبيهات','مجاني–١٠٠ ر.س',1],['flutter','تطبيق الجوال في المرحلة الأخيرة','ضمن البناء']]],
+['الهوية والجهات الحكومية','التسجيل والامتثال',[['mc','سجل تجاري بنشاط التجارة الإلكترونية','رسوم السجل السنوية',1],['sbc','توثيق المتجر الإلكتروني','رسوم رمزية',1],['zatca','الرقم الضريبي والفوترة الإلكترونية','ضمن سلة',1],['saip','تسجيل العلامة «باقتك»','بضعة آلاف ر.س',1],['nafath','التحقق من الهوية للشرائح (لاحقاً)','عبر المشغّل']]],
+['القياس والتسويق','معرفة ما ينجح',[['googleanalytics','زيارات المتجر والتحويل','مجاني',1],['meta','بكسل إنستقرام وفيسبوك','مجاني',1],['snapchat','بكسل سناب، الأقوى في السعودية','مجاني',1],['tiktok','بكسل تيك توك','مجاني',1]]]];
+$('toolsList').innerHTML=TOOLS.map(g=>`<div class="tg"><h3>${g[0]}<small>${g[1]}</small></h3>${g[2].map(t=>`<div class="tr"><span class="who">${L(t[0],'26px')}</span><span class="use">${t[1]}</span><span class="cost">${t[2]}</span><span>${t[3]?'<span class="tag g">✓ اختيارنا</span>':'<span class="tag">بديل</span>'}</span></div>`).join('')}</div>`).join('');
+
+/* money */
+$('pkgs').innerHTML=[['إطلاق سريع','سلة فقط','28,000 – 38,000','٣–٤ أسابيع',['تخصيص قالب سلة بهوية باقتك','إدخال ٦٠ منتجاً وصورها وأوصافها','منتجات البطاقات الرقمية بأكواد يدوية','مساعدة تفعيل الدفع والشحن والفوترة','السياسات والصفحات الثابتة','تدريب الفريق ساعتين']],
+['باقتك الكاملة','سلة ومحرك باقتك','148,000 – 183,000','١٠–١٢ أسبوعاً',['كل ما في الإطلاق السريع','تصميم الشاشات الـ ٤٤ وهوية الشعار','محرك الإصدار مع موردين اثنين','قواعد الاحتيال وطابور المراجعة','خزنة الأكواد والتسليم بالرسائل وواتساب','eSIM عبر API مع فحص التوافق','لوحة التشغيل والتقارير','شهر دعم بعد الإطلاق'],1],
+['منصة وتطبيق','متجرنا وتطبيقا iOS وAndroid','320,000 – 420,000','٦–٧ أشهر',['كل ما في الباقة الكاملة','متجر خاص بنا بدل سلة','تطبيق Flutter للجوالين','بوابة المحلات والموزعين','الشحن الشهري المجدول','ربط الدفع والشحن والفوترة مباشرة']]].map(p=>`<div class="card opt pk${p[6]?' rec':''}"><span class="tag ${p[6]?'h':''}">${p[6]?'ننصح بها':p[1]}</span><h3>${p[0]}${p[6]?' · '+p[1]:''}</h3><div class="pr">${p[2]} <small>ر.س</small></div><span style="color:var(--soft);font-size:15px">المدة: ${p[3]}</span><ul>${p[4].map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')+`<div class="card" style="grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;background:var(--zone);border:0"><div><h3>التشغيل والصيانة بعد الإطلاق</h3><p>مراقبة المحرك، وتحديثات، وإضافة مورّدين ومنتجات، ودعم تقني للفريق.</p></div><div class="pk"><div class="pr">6,000 – 9,000 <small>ر.س شهرياً</small></div></div></div>`;
+const HRS=[['التصميم والهوية',120],['متجر سلة والقالب',110],['محرك الإصدار والتسليم',360],['لوحة التشغيل',120],['الاختبار',70],['الأمان',30],['إدارة المشروع',60]];
+const hmax=360;$('hours').innerHTML=HRS.map(h=>`<div class="hr"><span>${h[0]}</span><div class="t2"><i style="width:${h[1]/hmax*100}%"></i></div><span class="v n">${h[1]}h</span></div>`).join('')+`<div class="hr" style="font-weight:700"><span>المجموع</span><span style="color:var(--soft);font-weight:500">× ١٧٠–٢١٠ ر.س للساعة</span><span class="v n" style="color:var(--ink)">870h</span></div>`;
+$('setup').innerHTML=[['سجل تجاري ونشاط التجارة الإلكترونية','حسب رسوم وزارة التجارة'],['توثيق المتجر في المركز السعودي للأعمال','رسوم رمزية'],['تسجيل العلامة «باقتك»','٥٬٠٠٠–١٠٬٠٠٠'],['النطاقات .com و.sa وbagatak.com','٢٥٠–٤٥٠ سنوياً'],['تصوير الأجهزة والمنتجات','٣٬٠٠٠–٦٬٠٠٠'],['تطبيق سلة باسم المتجر (اختياري)','حسب عرض سلة'],['مخزون تغليف وملصقات','١٬٥٠٠–٣٬٠٠٠']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+$('monthly').innerHTML=[['اشتراك سلة','٩٩–٣٩٩'],['استضافة المحرك وقاعدة البيانات','٢٥٠–٦٠٠'],['رسائل نصية (١٠ آلاف طلب)','٩٠٠–١٬٥٠٠'],['واتساب للأعمال','٦٠٠–١٬٥٠٠'],['البريد والمراقبة','٨٠–٢٠٠'],['التشغيل والصيانة','٦٬٠٠٠–٩٬٠٠٠'],['<b>المجموع التقريبي</b>','<b>٨٬٠٠٠–١٣٬٢٠٠</b>']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+const MG=[['شحن الجوال',1,4],['باقات البيانات',2,5],['البطاقات العامة',2,6],['الألعاب والتطبيقات',3,10],['الجوالات',4,12],['الراوترات',10,20],['الإكسسوارات',25,50],['eSIM السفر',35,70]];
+$('margins').innerHTML=MG.map(m=>`<div class="hr"><span>${m[0]}</span><div class="t2" style="position:relative"><i style="position:absolute;inset-block:0;inset-inline-start:${m[1]/70*100}%;width:${(m[2]-m[1])/70*100}%"></i></div><span class="v n">${m[1]}–${m[2]}%</span></div>`).join('');
+const F=[.08,.15,.22,.3,.38,.46,.55,.64,.73,.82,.91,1],GMV=862000,GP=67870,FIX=10500,MKT=15000,FEE=.016;
+const mo=F.map(f=>({g:GMV*f,p:GP*f,n:GP*f-FIX-MKT-GMV*f*FEE}));
+const mx=GMV;$('proj').innerHTML=mo.map(m=>`<div title="المبيعات ${Math.round(m.g).toLocaleString('en')} · الربح ${Math.round(m.p).toLocaleString('en')}"><i style="height:${m.g/mx*100}%"></i><i class="gp" style="height:${Math.max(m.p/mx*100*4,1.5)}%"></i></div>`).join('');
+$('projL').innerHTML=mo.map((m,i)=>`<span>ش${i+1}<br><b class="n" style="color:${m.n>=0?'var(--ok)':'var(--bad)'};font-weight:600">${m.n>=0?'+':''}${Math.round(m.n/1000)}K</b></span>`).join('');
+const sum=k=>mo.reduce((a,m)=>a+m[k],0);const be=mo.findIndex(m=>m.n>=0)+1;
+$('yr').innerHTML=[['مبيعات السنة الأولى',Math.round(sum('g')/1e5)/10+'M','ر.س',1],['الربح الإجمالي',Math.round(sum('p')/1000)+'K','ر.س'],['صافي السنة بعد التشغيل والتسويق',(sum('n')>=0?'+':'')+Math.round(sum('n')/1000)+'K','ر.س'],['أول شهر بصافي موجب','ش'+be,'']].map(b=>`<div class="${b[3]?'h':''}"><b>${b[1]}</b><span>${b[0]}${b[2]?' · '+b[2]:''}</span></div>`).join('');
+$('proj').insertAdjacentHTML('afterend','<p class="note" style="margin-top:4px">عمود الربح مكبّر أربع مرات ليظهر بجانب المبيعات.</p>');
+
+/* go-live wiring */
+$('wire').innerHTML=[['النطاق','baqatak.com','يُشترى من مسجل نطاقات، والـ .sa من SaudiNIC. نديره عبر Cloudflare ونوجّهه إلى سلة بسجلات DNS التي تعطيها سلة.',['cloudflare','saudinic']],['المتجر','baqatak.com → سلة','الواجهة والمنتجات والسلة والطلبات والفواتير. شهادة الأمان تلقائية.',['salla'],1],['الدفع','دفع سلة','مدى وApple Pay وstc pay وبطاقات. التسوية إلى حساب الشركة البنكي (IBAN). تابي وتمارا للأجهزة.',['mada','applepay','stcpay','tabby','tamara']],['المحرك','api.baqatak.com','يستقبل إشعار «تم الدفع» من سلة، ويفحص، ويصدر الكود من المورّد، ويرسله، ويكتب النتيجة في الطلب.',['digitalocean'],1],['الموردون','API + محفظة','رصال ولايك كارد للبطاقات، ومورّد eSIM. المفاتيح في خزنة مشفرة.',['resal','likecard','esimvendor']],['التسليم الرقمي','SMS + واتساب','رسالة باسم BAQATAK، وقالب واتساب معتمد من Meta، وبريد.',['unifonic','whatsapp']],['الشحن','عبر سلة','SMSA وأرامكس والبريد السعودي، واستلام من عنوان المستودع، وOTP عند التسليم.',['smsa','aramex','spl']],['اللوحة','admin.baqatak.com','لوحة التشغيل للفريق، بدخول وتحقق بخطوتين.',['cloudflare']]].map(w=>`<div class="wn${w[4]?' c':''}"><h4>${w[0]}</h4><code>${w[1]}</code><p>${w[2]}</p><div class="logos" style="margin-top:auto">${w[3].map(k=>L(k,'22px')).join('')}</div></div>`).join('');
+const CHK=[['الكيان القانوني','المالك','٢–٤ أسابيع',['mc','zatca','sbc'],[['<b>سجل تجاري</b> بنشاط التجارة الإلكترونية وبيع أجهزة الاتصالات','الهوية، وعقد التأسيس إن كانت شركة'],['<b>العنوان الوطني</b> للشركة والمستودع',''],['<b>حساب بنكي</b> باسم الشركة وخطاب IBAN','يطلبه دفع سلة وتابي وتمارا'],['<b>التسجيل الضريبي</b> في زاتكا','إلزامي فوق ٣٧٥ ألف ر.س سنوياً، واختياري فوق ١٨٧٫٥ ألف'],['<b>توثيق المتجر</b> في المركز السعودي للأعمال','يظهر رقم التوثيق في المتجر']]],
+['العلامة والنطاق','نحن والمالك','أسبوع',['saip','cloudflare','saudinic'],[['<b>بحث وتسجيل العلامة</b> «باقتك» لدى الهيئة السعودية للملكية الفكرية',''],['<b>شراء النطاقات</b> baqatak.com وbaqatak.sa وbagatak.com','الـ .sa يحتاج السجل التجاري'],['<b>حجز الحسابات</b> في إنستقرام وسناب وتيك توك وإكس',''],['<b>بريد على النطاق</b> info@ وsupport@','']]],
+['متجر سلة','نحن','٢–٣ أسابيع',['salla'],[['<b>الاشتراك</b> في باقة سلة المناسبة',''],['<b>ربط النطاق</b>: سجلات DNS في Cloudflare حسب تعليمات سلة، وشهادة أمان تلقائية',''],['<b>القالب</b> بهوية باقتك والصفحات والسياسات',''],['<b>المنتجات</b>: الأجهزة، وبطاقات رقمية، وتصنيفات، وصور',''],['<b>إظهار</b> السجل والرقم الضريبي والتوثيق في التذييل','']]],
+['الدفع','المالك ونحن','١–٣ أسابيع',['mada','applepay','stcpay','tabby','tamara'],[['<b>تفعيل دفع سلة</b>','السجل، وخطاب IBAN، وهوية المالك، والشهادة الضريبية'],['<b>Apple Pay</b> وتوثيق النطاق','تتولاه سلة على نطاق المتجر'],['<b>طلب تابي وتمارا</b> للأجهزة','السجل، والضريبة، والحساب البنكي، ومراجعة المنتجات'],['<b>عمليات تجريبية</b> بكل طريقة دفع، واسترداد واحدة','']]],
+['الشحن','نحن','أسبوع',['smsa','aramex','spl'],[['<b>تفعيل شركات الشحن</b> من لوحة سلة',''],['<b>عنوان الاستلام</b> وساعات المستودع',''],['<b>خدمة البضائع الثمينة</b> للجوالات وOTP عند التسليم',''],['<b>الدفع عند الاستلام</b> للأجهزة فقط، وسياسة الإرجاع','']]],
+['الموردون والمنتجات','المالك ونحن','٢–٤ أسابيع',['resal','likecard','esimvendor'],[['<b>عقد مع موردَين للبطاقات</b> وشحن المحافظ','عرض أسعار ووثائق API وبيئة تجريبية'],['<b>عقد مع موردَي eSIM</b> بعد تجربة شراء من كل منهما',''],['<b>موزعا أجهزة</b> بفواتير ومخزون مطابق لهيئة المواصفات',''],['<b>ربط كل منتج</b> بمورّديه وحد الهامش','']]],
+['الرسائل','نحن','٢–٣ أسابيع',['unifonic','whatsapp'],[['<b>اسم مرسل</b> BAQATAK لدى مزوّد الرسائل','يتطلب السجل التجاري، والتسجيل يمر بالهيئة'],['<b>واتساب للأعمال</b>: توثيق الشركة في Meta وقوالب الرسائل',''],['<b>البريد</b>: إعداد SPF وDKIM على النطاق','']]],
+['محرك باقتك','نحن','٧ أسابيع',['digitalocean','cloudflare','sentry'],[['<b>الخادم وقاعدة البيانات</b> والنسخ الاحتياطي، والتحقق من متطلبات حفظ البيانات داخل المملكة',''],['<b>api.baqatak.com وadmin.baqatak.com</b> في DNS',''],['<b>تطبيق خاص في بوابة شركاء سلة</b> مع Webhooks','order.created وorder.updated'],['<b>المفاتيح في خزنة</b>، والمراقبة والتنبيهات','']]],
+['الامتثال','نحن والمالك','أسبوع',['zatca'],[['<b>الفوترة الإلكترونية</b> من سلة (المرحلة الثانية)',''],['<b>سياسة الخصوصية</b> وفق نظام حماية البيانات الشخصية',''],['<b>سياسة الاستبدال</b>: الكود لا يُسترجع بعد ظهوره، مع ضمان «الكود لم يعمل»',''],['<b>مراجعة قانونية</b> لبيع القسائم ومسار الشرائح','محامٍ سعودي']]],
+['القياس والإطلاق','نحن','أسبوعان',['googleanalytics','meta','snapchat','tiktok'],[['<b>البكسلات</b> وGoogle Analytics عبر سلة',''],['<b>٥٠ طلباً تجريبياً</b> بكل طرق الدفع والمنتجات',''],['<b>اختبار قواعد الاحتيال</b> واختبار ضغط للمحرك',''],['<b>إطلاق هادئ</b> لأسبوع، ثم الإطلاق والحملة','']]]];
+$('chk').innerHTML=CHK.map((c,i)=>`<div class="cg"><h3><i>${i+1}</i>${c[0]}</h3><div class="meta"><span class="tag">المسؤول: ${c[1]}</span><span class="tag">المدة: ${c[2]}</span></div><div class="logos" style="margin-top:8px">${c[3].map(k=>L(k,'22px')).join('')}</div><ul>${c[4].map(t=>`<li><span>${t[0]}${t[1]?`<br><span style="font-size:13.5px;color:var(--faint)">${t[1]}</span>`:''}</span></li>`).join('')}</ul></div>`).join('');
+
+/* competitors & rules */
+$('comp').innerHTML=[['متاجر البطاقات',['likecard','onecard','bitaqaty','rasseed','recharge','salla'],'لايك كارد (مقرها الإمارات، والسعودية أكبر أسواقها)، وون كارد (الرياض)، وبطاقاتي، ورصيد، وRecharge.com، ومئات متاجر سلة وزد.','نتفوق بالسرعة المضمونة، وكود يعمل، ودعم حقيقي، والنقاط، ومكان واحد للأقسام الأربعة.'],
+['تطبيقات الاتصالات',['stc','mobily','zain','tygo'],'تطبيقات المشغّلين تشحن رقمك مجاناً، وتايقو يملك سوق بيع الخطوط.','لا نواجههم مباشرة: نتميز بالشحن لأي مشغّل ولأي رقم، وبالإهداء، وبالنقاط.'],
+['متاجر الأجهزة',['jarir','extra','noon','amazon'],'جرير وإكسترا ونون وأمازون.','لا ننافس على السعر: تشكيلة مختارة ومجمعة مع خط أو eSIM أو نقاط، وتركيز على الراوترات والماي فاي.'],
+['eSIM السفر',['airalo','holafly','nomad'],'Airalo وHolafly وNomad وباقات التجوال لدى المشغّلين.','نتميز بشرح التثبيت بالعربي، والدفع بمدى، وعرض eSIM بعد عملية الشحن.']].map(c=>`<div class="card"><h3>${c[0]}</h3><div class="logos">${c[1].map(k=>L(k,'26px')).join('')}</div><p style="margin-top:12px">${c[2]}</p><p style="color:var(--ink);font-weight:500">${c[3]}</p></div>`).join('');
+$('rules').innerHTML=[['هيئة الاتصالات','الشرائح','بيعها محصور في مقدم الخدمة أو وكيله المعتمد، والتفعيل عبر نفاذ أو أبشر. eSIM السفر لا يمر بتسجيل الشرائح السعودي.','w'],['هيئة المواصفات','الأجهزة','منذ ١٦ فبراير ٢٠٢٥ شهادة المطابقة (SASO 3114) مسؤولية المستورد. نشتري من موزعين سعوديين بفواتير.',''],['زاتكا والتجارة','الشركة والضريبة','سجل بنشاط التجارة الإلكترونية، وتوثيق، وضريبة ١٥٪، وفوترة إلكترونية.',''],['ساما وحماية البيانات','المال والبيانات','الدفع عبر بوابة مرخصة، ولا محفظة نقدية، والنقاط خصم فقط.','']].map(r=>`<div class="card"><span class="tag ${r[3]}">${r[0]}</span><h3 style="margin-top:10px">${r[1]}</h3><p>${r[2]}</p></div>`).join('');
+
+/* roadmap */
+$('road').innerHTML=[['أسبوع ١–٢','التحقق، دون كتابة كود','تجربة الشراء من ٨ منافسين، و٣ عروض من موردي البطاقات، ومورّدا eSIM، وموزعا أجهزة، وفحص العلامة، وجلسة مع محامٍ ومحاسب. ويبدأ الكيان القانوني بالتوازي.'],['أسبوع ٢–٤','متجر باقتك على سلة','القالب والأجهزة والإكسسوارات، وأكثر ٣٠ كوداً مبيعاً بمخزون يدوي، وeSIM بإرسال يدوي، والدفع والشحن والفواتير. الهدف: أول ١٠٠ طلب.'],['أسبوع ٣–١٠','محرك باقتك','الإصدار من API المورّد مع الاحتياطي، وقواعد الأمان، والخزنة، والتسليم، والاسترداد التلقائي، وeSIM، ولوحة التشغيل. الهدف: الكود خلال ١٠ ثوانٍ في ٩٥٪ من الطلبات.'],['أسبوع ١٠–١٦','النمو','الإهداء، والنقاط، والإحالة، وصندوق الدعم، والباقات المجمعة، وبدء التفاوض مع المشغّلين.'],['أسبوع ١٦–٢٨','منصتنا وتطبيقنا','تبدأ عند الوصول إلى نحو ٣٠٠ طلب كود يومياً، أو اتفاق مع مشغّل، أو بدء العمل مع الموزعين.']].map(p=>`<div class="ph2"><div class="w">${p[0]}</div><div class="card"><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`).join('');
+
+/* questions & names */
+const Q=[['Q-001','فحص علامة «باقتك» وحسابات التواصل، وشراء النطاقات','الشعار ومتجر سلة','المالك ونحن'],['Q-002','هل المشروع لنفس مالك صلة؟ وهل يكون مرحلته الأولى؟','النطاق والميزانية','المالك'],['Q-003','الباقة: إطلاق سريع، أو باقتك الكاملة، أو منصة وتطبيق','كل العمل التقني','المالك'],['Q-004','ميزانية البناء ورأس المال لمخزون الأجهزة وأرصدة الموردين','حجم الكتالوج','المالك'],['Q-005','السجل التجاري والرقم الضريبي والحساب البنكي','الدفع وتابي وتمارا والموردون','المالك'],['Q-006','موزعو البطاقات والأجهزة الذين تعرفونهم','قائمة المرحلة الأولى','المالك'],['Q-007','إذن إعادة بيع القسائم، ومسار الوكيل للشرائح','قسم الشرائح','محامٍ'],['Q-009','متجر أو كشك فعلي، أم أونلاين فقط؟','نموذج الوكيل','المالك'],['Q-010','معاملة ضريبة القسائم وفواتير الأكواد','التسعير والفواتير','محاسب'],['Q-013','ساعات الدعم والفريق','صياغة الوعد','المالك'],['Q-014','المدن التي يصلها توصيل الأجهزة في نفس اليوم','إعداد الشحن','المالك']];
 $('qs').innerHTML=Q.map(q=>`<tr><td class="n">${q[0]}</td><td>${q[1]}</td><td>${q[2]}</td><td>${q[3]}</td></tr>`).join('');
-$('bars').innerHTML=B.map(b=>`<div class="bar"><span>${b[0]}</span><div class="t" role="img" aria-label="${b[1]} إلى ${b[2]} بالمئة"><i style="--a:${b[1]/70*100}%;--w:${(b[2]-b[1])/70*100}%"></i></div><span class="v n">${b[1]}–${b[2]}%</span></div>`).join('');
+$('allNames').innerHTML=['باقتك','شحنة','رنّة','عبّي','بثواني','لمحة','فوراً','نقرة','ومضة','برق','طيف','موجة','نبض','إشارة','صدى','أثير','كرتي','كود','رمز','مفتاح','قسيمة','خطّي','وصل','جسر','رابط','جوالي','شاحن','زوّدني','شحنلي','جيب'].map((n,i)=>`<span${i?'':' class="c"'}>${n}</span>`).join('');
 }
 </script>
