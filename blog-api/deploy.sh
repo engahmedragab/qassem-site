@@ -4,6 +4,7 @@
 #   blog-api/deploy.sh            # keep the existing API token (or make one the first time)
 #   blog-api/deploy.sh --rotate   # make a new API token (Ouriiii needs the new one)
 #
+# Secrets come from ~/.config/qassem/: blog-api-token and spaces.env (both mode 600).
 # The API token lives in ~/.config/qassem/blog-api-token (mode 600). It is never
 # printed: put it in the Secure Vault from that file.
 set -euo pipefail
@@ -26,12 +27,15 @@ HOSTPORT=$(doctl databases connection "$CLUSTER" --format Host,Port --no-header 
 export DATABASE_URL="postgresql://$DB:$PASS@$HOSTPORT/$DB"
 export DATABASE_CA_CERT="$(doctl databases get-ca "$CLUSTER" --format Certificate --no-header)"
 
+# Spaces key scoped to the qassem-blog-media bucket (read/write only there).
+set -a; . "$HOME/.config/qassem/spaces.env"; set +a
+
 SPEC=$(mktemp); trap 'rm -f "$SPEC"' EXIT
 python3 - .do/app.yaml "$SPEC" <<'PY'
 import json, os, sys
 src, out = sys.argv[1], sys.argv[2]
 s = open(src).read()
-for k in ("BLOG_API_TOKEN", "DATABASE_URL", "DATABASE_CA_CERT"):
+for k in ("BLOG_API_TOKEN", "DATABASE_URL", "DATABASE_CA_CERT", "SPACES_KEY", "SPACES_SECRET"):
     s = s.replace(f"__{k}__", json.dumps(os.environ[k]))  # JSON strings are valid YAML
 open(out, "w").write(s)
 PY

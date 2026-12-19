@@ -69,3 +69,18 @@ services:
         type: SECRET
         value: __DATABASE_CA_CERT__
         scope: RUN_TIME
+      # Media: Spaces bucket qassem-blog-media (fra1), served from its CDN.
+      - key: SPACES_BUCKET
+        value: qassem-blog-media
+        scope: RUN_TIME
+      - key: SPACES_REGION
+        value: fra1
+        scope: RUN_TIME
+      - key: SPACES_KEY
+        type: SECRET
+        value: __SPACES_KEY__
+        scope: RUN_TIME
+      - key: SPACES_SECRET
+        type: SECRET
+        value: __SPACES_SECRET__
+        scope: RUN_TIME

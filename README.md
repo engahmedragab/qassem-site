@@ -50,11 +50,37 @@ Postgres (database `qassem_blog`, user `qassem_blog`, on the shared
 | `GET /api/blog/posts` | Bearer | List every post, drafts included (no bodies) |
 | `GET /api/blog/posts/<slug>` | Bearer | Read one post back, drafts included |
 | `DELETE /api/blog/posts/<slug>` | Bearer | Remove a post |
+| `POST /api/blog/media?name=<file>` | Bearer | Upload an image or video as the raw body (≤20 MiB image, ≤100 MiB video). Returns `{url, key, type, contentType, size, markdown}`; same file twice gives the same URL |
+| `POST /api/blog/media/presign` | Bearer | `{filename, contentType, size}` → `{uploadUrl, method, headers, url, key}` for videos over 100 MiB: `PUT` the file to `uploadUrl` with exactly those headers |
+| `DELETE /api/blog/media/<key>` | Bearer | Remove an uploaded file |
 | `GET /blog`, `/blog/<slug>`, `/blog/rss.xml` | public | Published posts only; drafts 404 |
 
 POST body: `title`, `slug` (kebab-case), `date` (YYYY-MM-DD), `description`,
-`tags` (string array), `draft` (boolean, **required**), `contentMarkdown`.
+`tags` (string array), `draft` (boolean, **required**), `contentMarkdown`, and optionally
+`lang` (`"en"` default, or `"ar"` for a right-to-left page) and `cover`:
+
+```json
+"cover": { "type": "image", "url": "https://…/cover.webp", "alt": "…", "caption": "…" }
+"cover": { "type": "video", "url": "https://…/clip.mp4", "poster": "https://…/poster.jpg" }
+"cover": { "type": "video", "url": "https://youtu.be/VIDEO_ID" }
+```
+
+The cover is shown above the post, as the thumbnail in `/blog`, and as the
+`og:image` that LinkedIn and X show. Send `"cover": null` to remove it.
+
+Markdown supports everything GitHub's does (headings get anchor links, tables,
+code), plus media:
+
+| Markdown | Renders as |
+|---|---|
+| `![alt](https://…/image.webp "caption")` | image with a caption |
+| `![alt](https://…/clip.mp4 "caption")` | video player (mp4, webm, mov) |
+| `![alt](https://youtu.be/ID)` or a YouTube/Vimeo link alone on a line | embedded player |
+
 Bad input returns 400 with `{error}`. Raw HTML in the Markdown is shown as text.
+Uploads are checked by their bytes: only real JPEG, PNG, WebP, GIF, AVIF, MP4,
+WebM and MOV files are stored (Spaces bucket `qassem-blog-media`, served from
+`https://qassem-blog-media.fra1.cdn.digitaloceanspaces.com`).
 
 ```bash
 cd blog-api && npm test     # needs TEST_DATABASE_URL pointing at a throwaway Postgres
@@ -62,5 +88,6 @@ blog-api/deploy.sh          # apply .do/app.yaml with secrets filled in, then de
 blog-api/deploy.sh --rotate # same, with a new API token
 ```
 
-The API token is kept in `~/.config/qassem/blog-api-token` (mode 600). Share it
+The API token is kept in `~/.config/qassem/blog-api-token` and the Spaces key
+(scoped to the media bucket) in `~/.config/qassem/spaces.env`, both mode 600. Share it
 with Ouriiii through the Secure Vault, never in chat.

@@ -11,11 +11,40 @@ export function isRealDate(s) {
 
 const nonEmpty = (v) => typeof v === 'string' && v.trim() !== '';
 
+export function isHttpsUrl(v) {
+  if (typeof v !== 'string' || v.length > 2000) return false;
+  try { return new URL(v).protocol === 'https:'; } catch { return false; }
+}
+
+export const LANGS = ['en', 'ar'];
+
+/** cover: null, an https image URL, or { type, url, alt?, caption?, poster? }. */
+export function validateCover(c) {
+  if (c === undefined || c === null) return { cover: null };
+  if (typeof c === 'string') c = { type: 'image', url: c };
+  if (typeof c !== 'object' || Array.isArray(c)) {
+    return { error: 'cover must be an object { type, url, alt, caption, poster } or an image URL.' };
+  }
+  const { type = 'image', url, alt = '', caption = '', poster } = c;
+  if (type !== 'image' && type !== 'video') return { error: 'cover.type must be "image" or "video".' };
+  if (!isHttpsUrl(url)) return { error: 'cover.url must be an https URL.' };
+  if (typeof alt !== 'string' || alt.length > 300) return { error: 'cover.alt must be a string of at most 300 characters.' };
+  if (typeof caption !== 'string' || caption.length > 500) {
+    return { error: 'cover.caption must be a string of at most 500 characters.' };
+  }
+  if (poster !== undefined && poster !== null && (type !== 'video' || !isHttpsUrl(poster))) {
+    return { error: 'cover.poster is only for a video cover and must be an https image URL.' };
+  }
+  const out = { type, url, alt: alt.trim(), caption: caption.trim() };
+  if (poster) out.poster = poster;
+  return { cover: out };
+}
+
 export function validatePost(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return { error: 'Body must be a JSON object.' };
   }
-  const { title, slug, date, description = '', tags = [], draft, contentMarkdown } = body;
+  const { title, slug, date, description = '', tags = [], draft, contentMarkdown, cover: rawCover, lang = 'en' } = body;
 
   if (!nonEmpty(title)) return { error: 'title is required and must be a non-empty string.' };
   if (title.length > 300) return { error: 'title must be at most 300 characters.' };
@@ -35,9 +64,14 @@ export function validatePost(body) {
   if (!nonEmpty(contentMarkdown)) {
     return { error: 'contentMarkdown is required and must be a non-empty string.' };
   }
+  if (!LANGS.includes(lang)) return { error: 'lang must be "en" or "ar".' };
+  const { cover, error } = validateCover(rawCover);
+  if (error) return { error };
 
   return {
     post: {
+      cover,
+      lang,
       title: title.trim(),
       slug,
       date,
