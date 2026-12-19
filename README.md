@@ -36,3 +36,31 @@ Live: <https://qassem-site-d4esl.ondigitalocean.app>  ·  App ID `0bdd9c58-1840-
 
 > The canonical URL currently points at `qassem.site`, which is **not registered**.
 > Rebuild with `SITE_URL=` set to the real URL before sharing the site publicly.
+
+## Blog API (`blog-api/`)
+
+A small Node service on the same App Platform app. Ingress sends `/api` and
+`/blog` to it; everything else is still the static site. Posts are stored in
+Postgres (database `qassem_blog`, user `qassem_blog`, on the shared
+`db-postgresql-preprod` cluster).
+
+| Route | Auth | What |
+|---|---|---|
+| `POST /api/blog/posts` | Bearer | Create (201) or update by slug (200). Returns `{slug, url, status}` |
+| `GET /api/blog/posts` | Bearer | List every post, drafts included (no bodies) |
+| `GET /api/blog/posts/<slug>` | Bearer | Read one post back, drafts included |
+| `DELETE /api/blog/posts/<slug>` | Bearer | Remove a post |
+| `GET /blog`, `/blog/<slug>`, `/blog/rss.xml` | public | Published posts only; drafts 404 |
+
+POST body: `title`, `slug` (kebab-case), `date` (YYYY-MM-DD), `description`,
+`tags` (string array), `draft` (boolean, **required**), `contentMarkdown`.
+Bad input returns 400 with `{error}`. Raw HTML in the Markdown is shown as text.
+
+```bash
+cd blog-api && npm test     # needs TEST_DATABASE_URL pointing at a throwaway Postgres
+blog-api/deploy.sh          # apply .do/app.yaml with secrets filled in, then deploy
+blog-api/deploy.sh --rotate # same, with a new API token
+```
+
+The API token is kept in `~/.config/qassem/blog-api-token` (mode 600). Share it
+with Ouriiii through the Secure Vault, never in chat.
