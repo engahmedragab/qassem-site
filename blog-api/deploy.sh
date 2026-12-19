@@ -36,6 +36,6 @@ for k in ("BLOG_API_TOKEN", "DATABASE_URL", "DATABASE_CA_CERT"):
 open(out, "w").write(s)
 PY
 
-doctl apps update "$APP_ID" --spec "$SPEC" --format ID,UpdatedAt >/dev/null
+doctl apps update "$APP_ID" --spec "$SPEC" >/dev/null
 echo "spec applied; deploying..."
 doctl apps create-deployment "$APP_ID" --wait --format ID,Phase
