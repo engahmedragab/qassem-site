@@ -64,11 +64,11 @@ html{background:#fff!important;color-scheme:light;scroll-behavior:smooth;scroll-
 .bq :where(svg[aria-hidden="true"]:not([width])){width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bq .heroPh .ph:nth-child(2){transform:translateY(-40px)}
 @media(max-width:640px){.bq .heroPh .ph:not(:nth-child(2)){display:none}.bq .heroPh .ph:nth-child(2){transform:none}}
-.bq .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:40px;padding-bottom:clamp(40px,6vw,80px)}
+.bq .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:40px;padding-bottom:clamp(32px,4vw,56px)}
 .bq .facts div{border-inline-start:2px solid rgba(255,255,255,.6);padding-inline-start:14px}
 .bq .facts b{display:block;font:800 30px/1.2 'Alexandria'}
 .bq .facts span{color:#FFE6DE;font-size:14.5px}
-.bq .afterHero{padding-top:130px}
+.bq .afterHero{padding-top:56px}
 
 /* decision cards */
 .bq .dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:30px}
@@ -422,8 +422,9 @@ html{background:#fff!important;color-scheme:light;scroll-behavior:smooth;scroll-
 <div class="deep"><div class="wrap"><div class="facts afterHero" style="margin-top:0">
 <div><b>٣١ ديسمبر</b><span>الموقع كامل وجاهز للبيع</span></div>
 <div><b class="n">3,500</b><span>ر.س أتعابنا لكل الخدمات</span></div>
-<div><b class="n" id="hMo">—</b><span>ر.س تكاليف التشغيل شهرياً</span></div>
-<div><b class="n">14</b><span>شاشة نصممها للمتجر وحساب العميل</span></div>
+<div><b class="n" id="hMo">—</b><span>ر.س تكاليف شهرية بعد الإطلاق</span></div>
+<div><b class="n" id="hS">—</b><span>ر.س المجموع للبدء: التكاليف وأتعابنا</span></div>
+<div><b class="n" id="hY">—</b><span>ر.س السنة الأولى كاملة</span></div>
 </div></div></div>
 
 <section id="money" class="zone"><div class="wrap">
@@ -493,7 +494,7 @@ html{background:#fff!important;color-scheme:light;scroll-behavior:smooth;scroll-
 <p class="note">الأتعاب ٣٬٥٠٠ ر.س: ٥٠٪ عند التوقيع و٥٠٪ عند الإطلاق. التكاليف تُدفع من حسابات المالك مباشرة، وكل الحسابات والملفات باسمه.</p>
 </div></section>
 
-<footer><div class="wrap">مقترح باقتك · v1.3 · ٢١ ديسمبر ٢٠٢٦ · الأرقام غير المذكور مصدرها تقديرية وتُراجع في المرحلة الأولى. الشعارات ملك أصحابها، ووُضعت للتعريف بالخدمات فقط.</div></footer>
+<footer><div class="wrap">مقترح باقتك · v1.4 · ٢١ ديسمبر ٢٠٢٦ · الأرقام غير المذكور مصدرها تقديرية وتُراجع في المرحلة الأولى. الشعارات ملك أصحابها، ووُضعت للتعريف بالخدمات فقط.</div></footer>
 </div>
 
 <script>
@@ -801,6 +802,7 @@ const BX=(id,rows)=>$(id).innerHTML=rows.map(b=>`<div class="${b[0]}"><b>${b[1]}
 BX('totC',[['',rg(cO[0],cO[1]),'لمرة واحدة','التغليف، والرسوم الحكومية خارج الرقم'],['',rg(cM[0],cM[1]),'شهرياً','سلة والرسائل والبريد'],['',rg(cY[0],cY[1]),'سنوياً','النطاق baqatak.com']]);
 BX('totF',[['o',rg(fO[0],fO[1]),'لمرة واحدة','ست خدمات، ودعم السنة الأولى مجاناً']]);
 const tS=[cO[0]+fO[0],cO[1]+fO[1]],tM=[cM[0]+fM[0],cM[1]+fM[1]],tY1=[0,1].map(j=>tS[j]+tM[j]*12+cY[j]),tY2=[0,1].map(j=>tM[j]*12+cY[j]);
+$('hS').textContent=`${N(tS[0])}–${N(tS[1])}`;$('hY').textContent=`${N(tY1[0])}–${N(tY1[1])}`;
 BX('totA',[['',rg(tS[0],tS[1]),'للبدء','التكاليف والأتعاب لمرة واحدة'],['',rg(tM[0],tM[1]),'كل شهر','سلة برو والرسائل والبريد'],['h',rg(tY1[0],tY1[1]),'السنة الأولى كاملة','البدء و١٢ شهراً'],['',rg(tY2[0],tY2[1]),'كل سنة بعدها','']]);
 const tCell=(per,k,a,b,t)=>per===k?(t||rg(a,b)):k==='yr'&&per==='mo'?rg(a*12,b*12):'—';
 const grp=t=>`<tr class="gh"><td colspan="5">${t}</td></tr>`;
