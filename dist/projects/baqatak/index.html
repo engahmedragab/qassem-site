@@ -133,6 +133,29 @@ html{background:#fff!important;color-scheme:light;scroll-behavior:smooth;scroll-
 @media(max-width:760px){.bq .tr{grid-template-columns:1fr auto}.bq .tr .use,.bq .tr .cost{grid-column:1/-1}}
 
 /* sitemap */
+.bq .pro{margin-top:40px;border-radius:24px;background:var(--zone);padding:24px 0 20px;position:relative}
+.bq .pro .proh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:0 24px}
+.bq .pro .chips{display:flex;flex-wrap:wrap;gap:8px}
+.bq .pro .chips button{font:600 13px 'IBM Plex Sans Arabic',sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.bq .pro .chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bq .pro .chips.flows button[aria-pressed="true"]{background:var(--hot);border-color:var(--hot)}
+.bq .pro .nav{display:flex;align-items:center;gap:10px}
+.bq .pro .nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;color:var(--ink)}
+.bq .pro .nav button:disabled{opacity:.35;cursor:default}
+.bq .pro .cnt{font:700 13px 'Alexandria',sans-serif;min-width:70px;text-align:center}
+.bq .pro .trk{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 24px 18px;scroll-padding-inline:24px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.bq .pro .sl{scroll-snap-align:start;flex:none;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.bq .pro .sl.d{width:min(760px,82vw)}
+.bq .pro .sl .cap{max-width:300px}
+.bq .pro .sl.d .cap{max-width:560px}
+.bq .pro .sl .cap b{display:block;font:700 15px 'Alexandria',sans-serif}
+.bq .pro .sl .cap b i{font-style:normal;color:var(--hot);margin-inline-end:6px}
+.bq .pro .sl .cap span{font-size:13px;color:var(--faint)}
+.bq .pro .sl .go{font:600 12px 'IBM Plex Sans Arabic',sans-serif;color:var(--hot);background:none;border:0;padding:0;cursor:pointer}
+.bq .pro .bar{height:4px;margin:0 24px;border-radius:4px;background:var(--line);overflow:hidden}
+.bq .pro .bar i{display:block;height:100%;background:var(--hot);width:0;transition:width .25s}
+.bq .pro .ph{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.bq .pro .bar i{transition:none}}
 .bq .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:30px}
 .bq .mapc{border-radius:18px;padding:20px;background:#fff;border:1px solid var(--line)}
 .bq .mapc h3{display:flex;align-items:center;gap:10px}
@@ -466,8 +489,22 @@ html{background:#fff!important;color-scheme:light;scroll-behavior:smooth;scroll-
 <section id="sitemap"><div class="wrap">
 <p class="kick">خريطة الموقع</p>
 <h2>كل صفحة في المتجر والحساب ولوحة التشغيل، وكيف تتصل ببعضها.</h2>
-<p class="lead">اضغط على أي صفحة لترى تصميمها.</p>
+<p class="lead">اضغط على أي صفحة لتفتحها في النموذج التفاعلي تحت الخريطة.</p>
 <div class="map" id="map"></div>
+<div class="pro" id="pro" aria-roledescription="carousel" aria-label="نموذج تفاعلي لكل الشاشات">
+<div class="proh">
+<div class="chips" id="proG" role="group" aria-label="الأقسام"><button data-g="all" aria-pressed="true">كل الشاشات · ٤٤</button><button data-g="S" aria-pressed="false">المتجر</button><button data-g="A" aria-pressed="false">حساب العميل</button><button data-g="B" aria-pressed="false">لوحة التشغيل</button></div>
+<div class="nav"><button id="proP" aria-label="الشاشة السابقة">→</button><span class="cnt" id="proC" aria-live="polite"></span><button id="proN" aria-label="الشاشة التالية">←</button></div>
+</div>
+<div class="proh" style="margin-top:12px"><div class="chips flows" id="proF" role="group" aria-label="مسارات العميل"></div></div>
+<div class="trk" id="proT" tabindex="0"></div>
+<div class="bar"><i id="proB"></i></div>
+</div>
+<p class="note">اسحب أو استخدم الأسهم للتنقل. اضغط على شاشة الجوال لتنتقل إلى الخطوة التالية في المسار، أو اختر مساراً لترى رحلة العميل من البداية للنهاية.</p>
+<h3 style="margin-top:56px">هل يُنفَّذ هذا التصميم على سلة؟</h3>
+<p class="lead" style="margin-top:6px">نعم، على ثيم جاهز من متجر ثيمات سلة نخصّصه بهوية باقتك: الشعار والألوان والخط والبنرات وأقسام الصفحة الرئيسية، دون كود. الثيم يُشترى مرة واحدة (٣٥٠–٦٢٠ ر.س) وهو في جدول التكاليف. بعض الشاشات تعمل بشكل أبسط في البداية، وبعضها ينتظر المحرك.</p>
+<div class="tbl" style="margin-top:20px"><table><thead><tr><th>الحالة</th><th>الشاشات</th><th>كيف</th></tr></thead><tbody id="fit"></tbody></table></div>
+<p class="note">سعر الثيم من صفحات متجر ثيمات سلة ومقالات ٢٠٢٦، ويختلف مع العروض. نجرّب حتى ٥ ثيمات مجاناً قبل الشراء، ونختار الذي يدعم البطاقات الرقمية والعربية والإنجليزية. صفحتا السلة والدفع من سلة نفسها ولا تُعدّلان كثيراً.</p>
 </div></section>
 
 <section id="screens" class="zone"><div class="wrap">
@@ -545,11 +582,9 @@ html{background:#fff!important;color-scheme:light;scroll-behavior:smooth;scroll-
 
 <section id="services" class="zone"><div class="wrap">
 <p class="kick">أتعابنا</p>
-<h2>نبدأ صغاراً، ونكبر مع المبيعات.</h2>
-<p class="lead">أسعار مخفّضة لبداية بميزانية محدودة. باقة البداية تكفي للبيع من أول شهر، والمحرك يُضاف حين يتجاوز البيع ٥٠ طلب بطاقة يومياً. الحسابات والنطاقات وملفات التصميم كلها باسم المالك وملكه.</p>
+<h2>باقة واحدة: المتجر كامل بـ ٢٬٣٠٠ ر.س.</h2>
+<p class="lead">أسعار مخفّضة لبداية بميزانية محدودة. باقة البداية تكفي للبيع من يوم الإطلاق في ٣١ ديسمبر ٢٠٢٦. الحسابات والنطاقات وملفات التصميم كلها باسم المالك وملكه.</p>
 <div class="opts" id="pkgs"></div>
-<h3 style="margin-top:56px">من أين يأتي سعر باقة المحرك</h3>
-<div class="hbar" id="hours"></div>
 <h3 style="margin-top:48px">خدمات لمرة واحدة</h3>
 <div class="svc" id="svcOnce"></div>
 <div class="band"><b>المجموع: ٢٬٣٠٠ ر.س</b> لكل الخدمات السبع، تُدفع ٥٠٪ عند التوقيع و٥٠٪ عند الإطلاق.</div>
@@ -617,7 +652,7 @@ html{background:#fff!important;color-scheme:light;scroll-behavior:smooth;scroll-
 <div class="names" id="allNames"></div>
 </div></section>
 
-<footer><div class="wrap">مقترح باقتك · v0.7 · ٢١ ديسمبر ٢٠٢٦ · الأرقام غير المذكور مصدرها تقديرية وتُراجع في المرحلة الأولى. الشعارات ملك أصحابها، ووُضعت للتعريف بالخدمات فقط.</div></footer>
+<footer><div class="wrap">مقترح باقتك · v0.8 · ٢١ ديسمبر ٢٠٢٦ · الأرقام غير المذكور مصدرها تقديرية وتُراجع في المرحلة الأولى. الشعارات ملك أصحابها، ووُضعت للتعريف بالخدمات فقط.</div></footer>
 </div>
 
 <script>
@@ -853,7 +888,34 @@ const MAP=[['المتجر','var(--hot)',[['الرئيسية',['S1','S11','S10']]
 ['حساب العميل','var(--ink)',[['الدخول',['A1']],['الطلبات',['A2','A3']],['الأكواد والأرقام',['A4','A5']],['eSIM والنقاط',['A6','A7','A8']],['الإعدادات والدعم',['A9','A10']]]],
 ['لوحة التشغيل','var(--sky)',[['المتابعة',['B1','B2','B3']],['الأمان',['B4','B5']],['المخزون والموردون',['B6','B7','B8','B9','B10','B11']],['الأعمال',['B12','B14']],['الفريق والدعم',['B13','B15','B16']]]]];
 $('map').innerHTML=MAP.map((m,mi)=>`<div class="mapc"><h3><i style="background:${m[1]}">${['م','ح','ل'][mi]}</i>${m[0]}</h3><ul class="tree">${m[2].map(b=>`<li><span>${b[0]}</span><ul>${b[1].map(k=>`<li><a href="#${k}" data-k="${k}"><b>${k}</b>${ALL[k][0]}</a></li>`).join('')}</ul></li>`).join('')}</ul><p class="note" style="margin-top:12px">${mi===0?'العنوان: baqatak.com':mi===1?'العنوان: baqatak.com/account':'العنوان: admin.baqatak.com'}</p></div>`).join('');
-$('map').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;e.preventDefault();const k=a.dataset.k;showTab(k[0]==='B'?'B':k[0]);const f=$(k);f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});f.classList.add('flash');setTimeout(()=>f.classList.remove('flash'),1600)});
+
+/* prototype slider */
+const ORD=Object.keys(ALL);
+const FLOWS=[['شحن رقم',['S1','S2','S13','S14']],['بطاقة ألعاب',['S1','S4','S5','S12','S13','S14','A4']],['eSIM للسفر',['S6','S7','S13','S16','A6']],['شراء جوال',['S8','S9','S12','S13','A2','A3']],['طلب مشبوه',['S13','S15','B4','B3']],['بلاغ «الكود لم يعمل»',['A10','B11','B13']]];
+$('proF').innerHTML=FLOWS.map((f,i)=>`<button data-f="${i}" aria-pressed="false">${f[0]} · ${f[1].length}</button>`).join('');
+let proList=ORD,proFlow=null;
+const ARn=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function proRender(list,flow){proList=list;proFlow=flow;
+$('proT').innerHTML=list.map((k,i)=>`<div class="sl${k[0]==='B'?' d':''}" data-k="${k}" role="group" aria-roledescription="slide" aria-label="${ARn(i+1)} من ${ARn(list.length)}: ${ALL[k][0]}">${ALL[k][2]()}<div class="cap"><b><i>${flow?'الخطوة '+ARn(i+1):k}</i>${ALL[k][0]}</b><span>${ALL[k][1]}</span>${i<list.length-1?`<br><button class="go" data-i="${i+1}">التالي: ${ALL[list[i+1]][0]} ←</button>`:''}</div></div>`).join('');
+$('proT').scrollLeft=0;proSync()}
+const proIdx=()=>{const t=$('proT'),sl=[...t.children];if(!sl.length)return 0;const r=t.getBoundingClientRect();let b=0,d=1e9;sl.forEach((e,i)=>{const x=Math.abs(e.getBoundingClientRect().right-(r.right-24));if(x<d){d=x;b=i}});return b};
+function proSync(){const i=proIdx(),n=proList.length;$('proC').textContent=`${ARn(i+1)} / ${ARn(n)}`;$('proB').style.width=((i+1)/n*100)+'%';$('proP').disabled=i===0;$('proN').disabled=i===n-1}
+function proGo(i){const sl=$('proT').children[Math.max(0,Math.min(i,proList.length-1))];if(sl)sl.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})}
+let proT0;$('proT').addEventListener('scroll',()=>{clearTimeout(proT0);proT0=setTimeout(proSync,60)},{passive:true});
+$('proP').onclick=()=>proGo(proIdx()-1);$('proN').onclick=()=>proGo(proIdx()+1);
+$('proT').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();proGo(proIdx()+1)}if(e.key==='ArrowRight'){e.preventDefault();proGo(proIdx()-1)}});
+$('proT').addEventListener('click',e=>{const g=e.target.closest('.go');if(g){proGo(+g.dataset.i);return}const ph=e.target.closest('.ph');if(ph){const i=[...$('proT').children].indexOf(ph.closest('.sl'));proGo(i+1)}});
+const proPress=(box,btn)=>{for(const b of document.querySelectorAll('#proG button,#proF button'))b.setAttribute('aria-pressed',b===btn)};
+$('proG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;proPress(0,b);const g=b.dataset.g;proRender(g==='all'?ORD:ORD.filter(k=>k[0]===g),null)});
+$('proF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;proPress(0,b);proRender(FLOWS[+b.dataset.f][1],FLOWS[+b.dataset.f][0])});
+proRender(ORD,null);
+const FIT=[
+['يعمل على سلة من اليوم الأول',['S1','S3','S4','S5','S8','S9','S10','S11','S12','S13','S14','S18','A1','A2','A3','A4','A9','A10','B2','B3','B6','B10','B12','B14','B16'],'الثيم ومنتج «بطاقة رقمية» ولوحة تحكم سلة. شاشات لوحة التشغيل هنا هي لوحة سلة نفسها لا تصميمنا.','y'],
+['يعمل بشكل أبسط',['S2','S6','S7','S15','S16','A7','A8','B1','B15'],'الشحن بالرقم يصبح قسماً لكل مشغّل، وeSIM منتج لكل دولة مع رمز QR يُرسل كملف، وطلب المراجعة حالة طلب يدوية، والنقاط والإحالة تطبيقات من متجر سلة.','m'],
+['لاحقاً مع المحرك',['S17','A5','A6','B4','B5','B7','B8','B9','B11','B13'],'إهداء الكود، والأرقام المحفوظة، واستهلاك eSIM، والاحتيال الآلي، والموردون والهامش، وبلاغات الأكواد وصندوق الدعم.','n']];
+$('fit').innerHTML=FIT.map(r=>`<tr><td style="white-space:nowrap"><span class="pill ${r[3]==='y'?'g':r[3]==='m'?'h':''}">${r[0]}</span><br><small>${ARn(r[1].length)} شاشة</small></td><td>${r[1].map(k=>`<a href="#pro" data-fk="${k}" style="display:inline-block;margin:2px 4px;white-space:nowrap"><b>${k}</b> ${ALL[k][0]}</a>`).join('')}</td><td>${r[2]}</td></tr>`).join('');
+$('fit').addEventListener('click',e=>{const a=e.target.closest('a[data-fk]');if(!a)return;e.preventDefault();const k=a.dataset.fk;if(!proList.includes(k)){proPress(0,document.querySelector('#proG button[data-g="all"]'));proRender(ORD,null)}$('pro').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>proGo(proList.indexOf(k)),350)});
+$('map').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;e.preventDefault();const k=a.dataset.k;if(!proList.includes(k)){proPress(0,document.querySelector('#proG button[data-g="all"]'));proRender(ORD,null)}$('pro').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});setTimeout(()=>proGo(proList.indexOf(k)),350)});
 
 /* lines */
 const LINES=[['بطاقات رقمية','g','الإطلاق','شحن كل المشغّلين، وألعاب، ومتاجر تطبيقات، وتسوق. يصل الكود خلال ثوانٍ.',['stc','mobily','zain','salam','virgin','lebara','redbull','yaqoot','playstation','steam','nintendo','roblox','pubg','razer','appstore','googleplay','netflix','amazon']],
@@ -892,6 +954,7 @@ const CO=[
 ['اشتراك سلة بلس (أقل باقة تبيع البطاقات الرقمية)','سلة · ٩٩ شهرياً أو ٩٩٠ سنوياً','mo',83,99],
 ['رسائل الكود ورمز الدخول: واتساب أولاً وSMS احتياطي','محفظة سلة Engage · تقدير لـ ٢٠٠–١٬٠٠٠ طلب','mo',30,250],
 ['بريد على النطاق','Zoho','mo',0,30],
+['ثيم سلة للمنتجات الرقمية','متجر ثيمات سلة · يُشترى مرة واحدة بلا اشتراك · فيه قسم «بطاقاتي» · تجربة مجانية قبل الشراء','once',350,620],
 ['الفوترة الإلكترونية والربط مع زاتكا (من ٣١ ديسمبر ٢٠٢٦)','برنامج قيود: فاتورة ضريبية برمز QR وربط مع «فاتورة»، ويشمل المحاسبة · بلا رسوم إعداد · قبل ضريبة ١٥٪','mo',50,120],
 ['النطاق baqatak.com','مسجل النطاقات','yr',45,60],
 ['النطاق bagatak.com لمن يخطئ في الكتابة','مسجل النطاقات','yr',45,60]];
@@ -917,11 +980,8 @@ $('yr').innerHTML=[['مبيعات السنة الأولى',Math.round(sum('g')/1
 $('proj').insertAdjacentHTML('afterend','<p class="note" style="margin-top:4px">عمود الربح مكبّر أربع مرات ليظهر بجانب المبيعات. المصاريف الشهرية في الحساب: أعلى تقدير للتكاليف والدعم، و٣٬٠٠٠ ر.س تسويق.</p>');
 
 /* fees */
-$('pkgs').innerHTML=[['البداية','سلة فقط','2,300','٢–٣ أسابيع',['متجر سلة بهوية باقتك و٤٠ منتجاً','البطاقات الرقمية بأكواد تُرفع يدوياً','ضبط الدفع والشحن والرسائل والفوترة','الشعار والألوان وحقيبة تسويق مختصرة','حسابات التواصل والنطاق والبريد','دعم أول شهر بعد الإطلاق'],1],
-['المتجر مع المحرك','حين تكبر المبيعات','19,000 – 24,500','٦–٨ أسابيع',['كل ما في البداية','إصدار الكود تلقائياً من مورّد واحد عبر API','قواعد احتيال أساسية وطابور مراجعة','خزنة الأكواد والتسليم على الشاشة وبالرسائل والبريد','لوحة تشغيل مبسطة','نضيفه حين يتجاوز البيع ٥٠ طلب بطاقة يومياً']],
-['منصة وتطبيق','مستقبلاً','60,000 – 78,000','٤–٥ أشهر',['كل ما سبق','متجر خاص بنا بدل سلة','تطبيق Flutter للجوالين','بوابة المحلات والموزعين']]].map(p=>`<div class="card opt pk${p[5]?' rec':''}"><span class="tag ${p[5]?'h':''}">${p[5]?'ننصح بها للبداية':p[1]}</span><h3>${p[0]}${p[5]?' · '+p[1]:''}</h3><div class="pr">${p[2]} <small>ر.س</small></div><span style="color:var(--soft);font-size:15px">المدة: ${p[3]}</span><ul>${p[4].map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
-const HRS=[['تصميم الشاشات',40],['متجر سلة والقالب',40],['محرك الإصدار والتسليم',160],['لوحة التشغيل',50],['الاختبار',25],['الأمان',10],['إدارة المشروع',20]];
-const hmax=160;$('hours').innerHTML=HRS.map(h=>`<div class="hr"><span>${h[0]}</span><div class="t2"><i style="width:${h[1]/hmax*100}%"></i></div><span class="v n">${h[1]}h</span></div>`).join('')+`<div class="hr" style="font-weight:700"><span>المجموع</span><span style="color:var(--soft);font-weight:500">× ٥٥–٧٠ ر.س للساعة</span><span class="v n" style="color:var(--ink)">${HRS.reduce((a,h)=>a+h[1],0)}h</span></div>`;
+$('pkgs').innerHTML=[['البداية','سلة فقط','2,300','١٠ أيام، التسليم ٣١ ديسمبر',['متجر سلة بهوية باقتك و٤٠ منتجاً','البطاقات الرقمية بأكواد تُرفع يدوياً','ضبط الدفع والشحن والرسائل والفوترة','الشعار والألوان وحقيبة تسويق مختصرة','حسابات التواصل والنطاق والبريد','دعم أول شهر بعد الإطلاق'],1]].map(p=>`<div class="card opt pk${p[5]?' rec':''}"><span class="tag ${p[5]?'h':''}">${p[5]?'ننصح بها للبداية':p[1]}</span><h3>${p[0]}${p[5]?' · '+p[1]:''}</h3><div class="pr">${p[2]} <small>ر.س</small></div><span style="color:var(--soft);font-size:15px">المدة: ${p[3]}</span><ul>${p[4].map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+
 const SV=(c,m)=>`<div class="card${m?' mo':''}"><div class="top"><span class="ic">${I(c[0])}</span><span class="tag ${c[6]==='h'?'h':c[6]==='g'?'g':''}">${c[5]}</span></div><h3>${c[1]}</h3><div class="fee">${c[2]}${/\d/.test(c[2])?` <small>${m?'ر.س شهرياً':'ر.س'}</small>`:''}</div><span class="dur">${c[3]}</span><ul>${c[4].map(i=>`<li>${i}</li>`).join('')}</ul>${c[7]?`<p class="nt">${c[7]}</p>`:''}</div>`;
 $('svcOnce').innerHTML=[
 ['grid','إعداد متجر سلة','900','أسبوع',['تخصيص قالب سلة بألوان باقتك','إدخال ٤٠ منتجاً بصورها وأوصافها','منتجات البطاقات الرقمية وحماية الأكواد','الصفحات والسياسات والأسئلة الشائعة'],'الأساس','h'],
